@@ -3,7 +3,7 @@ const { test, expect } = require('@playwright/test');
 
 const PAGES = [
   { path: '/maria/', count: 12, anchor: 'oracion-maria-amparo' },
-  { path: '/emergencias/', count: 16, anchor: 'pray-ansiedad' },
+  { path: '/emergencias/', count: 17, anchor: 'pray-ansiedad' },
   { path: '/novena-sagrado-corazon/', count: 5, anchor: 'oracion-novena-salve' },
 ];
 
