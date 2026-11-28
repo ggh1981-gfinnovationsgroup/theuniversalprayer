@@ -17,8 +17,8 @@ test.beforeEach(async ({ context }) => {
   await context.route(/^https?:\/\/(?!127\.0\.0\.1)/, route => route.abort());
 });
 
-test('las seis páginas y sus recursos coinciden con el inventario restaurado', () => {
-  expect(entries).toHaveLength(6);
+test('las siete páginas y sus recursos coinciden con el inventario restaurado', () => {
+  expect(entries).toHaveLength(7);
   const hashes = new Set();
   for (const entry of entries) {
     expect(entry.digest).toMatch(/^[a-f0-9]{64}$/);
@@ -32,7 +32,7 @@ test('las seis páginas y sus recursos coinciden con el inventario restaurado', 
     expect(html).not.toMatch(/qp\.get\('clave'\)[\s\S]{0,80}===\s*'[^']+'/);
     expect(fs.existsSync(iconPath)).toBe(true);
   }
-  expect(hashes.size).toBe(6);
+  expect(hashes.size).toBe(7);
   expect(fs.readdirSync(path.join(ROOT, 'assets', 'images', 'private-search'))).toHaveLength(7);
 });
 

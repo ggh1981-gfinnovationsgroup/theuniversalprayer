@@ -60,6 +60,16 @@
       "es": "Mensaje privado para Ian: protección, alegría y confianza",
       "en": "Private message for Ian: protection, joy, and trust"
     }
+  },
+  {
+    "digest": "bb790f984eaa9eb6eb09ef9873dc842d1039578b8825052b9b77b5a646b32dfb",
+    "length": 7,
+    "href": "/privado/suenos/",
+    "icon": "/assets/images/private-search/dreams.svg?v=20260710",
+    "text": {
+      "es": "Tus sueños ante Dios: mi bitacora privada de sueños",
+      "en": "Your dreams before God: my private dream journal"
+    }
   }
 ];
 })();

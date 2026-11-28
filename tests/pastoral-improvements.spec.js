@@ -254,7 +254,7 @@ test('las páginas personales restauradas conservan sus recursos y controles de 
   const personalRoot = path.join(ROOT, 'privado');
   const pages = fs.readdirSync(personalRoot, { withFileTypes: true })
     .filter(entry => entry.isDirectory() && fs.existsSync(path.join(personalRoot, entry.name, 'index.html')));
-  expect(pages).toHaveLength(6);
+  expect(pages).toHaveLength(7);
   for (const page of pages) {
     const html = fs.readFileSync(path.join(personalRoot, page.name, 'index.html'), 'utf8');
     expect(html).toContain('/assets/js/private-access.js');
