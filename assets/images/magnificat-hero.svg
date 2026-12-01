@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 240" width="240" height="240" role="img"><title>María canta el Magníficat · Mary sings the Magnificat</title>
+<defs><radialGradient id="mgGlow" cx="50%" cy="46%" r="55%"><stop offset="0%" stop-color="#fff8dc" stop-opacity="0.75"/><stop offset="55%" stop-color="#e8c97a" stop-opacity="0.20"/><stop offset="100%" stop-color="#c9a84c" stop-opacity="0"/></radialGradient><linearGradient id="mgGold" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#fff3a0"/><stop offset="55%" stop-color="#e8c97a"/><stop offset="100%" stop-color="#c9a84c"/></linearGradient></defs>
+<circle cx="120" cy="112" r="104" fill="url(#mgGlow)"/>
+<g stroke="#e8c97a" stroke-width="1.4" stroke-linecap="round" opacity="0.45"><line x1="120" y1="14" x2="120" y2="30"/><line x1="84" y1="24" x2="90" y2="38"/><line x1="156" y1="24" x2="150" y2="38"/><line x1="52" y1="48" x2="64" y2="58"/><line x1="188" y1="48" x2="176" y2="58"/><line x1="34" y1="82" x2="48" y2="88"/><line x1="206" y1="82" x2="192" y2="88"/></g>
+<g fill="url(#mgGold)"><polygon points="44,120 45.6,124.8 50.6,125 46.6,128 48,132.8 44,129.9 40,132.8 41.4,128 37.4,125 42.4,124.8"/><polygon points="198,116 199.6,120.8 204.6,121 200.6,124 202,128.8 198,125.9 194,128.8 195.4,124 191.4,121 196.4,120.8"/><polygon points="120,196 121.4,200.4 126,200.6 122.3,203.4 123.6,208 120,205.2 116.4,208 117.7,203.4 114,200.6 118.6,200.4"/></g>
+<g fill="none" stroke="url(#mgGold)" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+<circle cx="120" cy="66" r="21"/>
+<circle cx="120" cy="70" r="9.5"/>
+<path d="M103 66 Q120 44 137 66 L143 108"/>
+<path d="M97 108 L143 108"/>
+<path d="M104 96 Q120 88 136 96 L148 178 Q120 190 92 178 Z"/>
+<path d="M107 116 L80 88"/>
+<path d="M133 116 L160 88"/>
+<path d="M100 140 Q120 150 140 140"/>
+<path d="M102 160 Q120 168 138 160"/>
+</g>
+<g fill="url(#mgGold)"><circle cx="77" cy="85" r="3.2"/><circle cx="163" cy="85" r="3.2"/></g>
+<g fill="none" stroke="#e8c97a" stroke-width="2" stroke-linecap="round">
+<path d="M58 108 V84 Q66 86 70 92"/>
+<path d="M182 104 V80 Q190 82 194 88"/>
+</g>
+<g fill="url(#mgGold)"><ellipse cx="52" cy="110" rx="6" ry="4.4" transform="rotate(-18 52 110)"/><ellipse cx="176" cy="106" rx="6" ry="4.4" transform="rotate(-18 176 106)"/></g>
+<g fill="none" stroke="#c9a84c" stroke-width="2" stroke-linecap="round" opacity="0.8">
+<path d="M14 196 Q62 172 112 192 T226 190"/>
+<path d="M14 210 Q70 190 124 206 T226 204"/>
+</g>
+</svg>

@@ -1,0 +1,457 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>El Magníficat: el cántico de María | The Universal Prayer</title>
+  <meta name="description" content="El Magníficat completo (Lucas 1, 46 a 55) en español e inglés, con su explicación pastoral, sus grandes temas y cómo rezarlo hoy: es el cántico de la tarde en las Vísperas de la Iglesia." />
+  <meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="El Magníficat: el cántico de María | The Universal Prayer" />
+  <meta property="og:description" content="El cántico de la Virgen en la Visitación, completo y explicado: Dios enaltece a los humildes y su misericordia llega de generación en generación." />
+  <meta property="og:url" content="https://www.theuniversalprayer.com/magnificat/" />
+  <meta property="og:image" content="https://www.theuniversalprayer.com/assets/images/icon.svg" />
+  <link rel="canonical" href="https://www.theuniversalprayer.com/magnificat/" />
+  <meta name="theme-color" content="#c9a84c" />
+  <link rel="manifest" href="/manifest.json" />
+  <link rel="apple-touch-icon" href="/assets/images/icon.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Lato:wght@300;400;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../assets/css/styles.css" />
+  <style>
+    body.magnificat-page {
+      min-height: 100dvh;
+      background:
+        radial-gradient(1000px 600px at 50% -120px, rgba(60,110,190,0.20), transparent 60%),
+        radial-gradient(900px 520px at 90% 0%, rgba(201,168,76,0.12), transparent 48%),
+        var(--bg);
+    }
+
+    .mag-wrap {
+      max-width: 980px;
+      margin: 0 auto;
+      padding: 1.4rem 1rem 4rem;
+    }
+
+    .mag-section[id],
+    .mag-card[id] {
+      scroll-margin-top: 5.5rem;
+    }
+
+    @media (max-width: 374px) {
+      .mag-section[id],
+      .mag-card[id] {
+        scroll-margin-top: 7.25rem;
+      }
+    }
+
+    .mag-hero,
+    .mag-section,
+    .mag-card {
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      background: linear-gradient(180deg, rgba(60,110,190,0.10), rgba(22,27,46,0.90));
+      padding: 1.2rem;
+      margin-bottom: 1rem;
+    }
+
+    .mag-hero {
+      position: relative;
+      overflow: hidden;
+      text-align: center;
+      padding: 1.8rem 1.2rem;
+    }
+
+    .mag-hero::before {
+      content: '✦  M  ✦';
+      position: absolute;
+      top: 0.9rem;
+      left: 50%;
+      transform: translateX(-50%);
+      color: rgba(231,207,136,0.28);
+      letter-spacing: 0.9em;
+      font-size: 0.72rem;
+      pointer-events: none;
+    }
+
+    .mag-eyebrow {
+      color: var(--gold);
+      letter-spacing: 0.14em;
+      font-size: 0.72rem;
+      text-transform: uppercase;
+      margin: 0.8rem 0 0.4rem;
+    }
+
+    .mag-hero h1,
+    .mag-section h2,
+    .mag-heading,
+    .mag-section h3,
+    .mag-card h3 {
+      font-family: var(--font-serif);
+      color: var(--gold-light);
+      line-height: 1.2;
+    }
+
+    .mag-hero h1 {
+      font-size: clamp(1.7rem, 3.6vw, 2.7rem);
+      margin-bottom: 0.6rem;
+    }
+
+    .mag-section h2,
+    .mag-heading {
+      font-size: clamp(1.25rem, 2.4vw, 1.6rem);
+      margin-bottom: 0.6rem;
+    }
+
+    .mag-heading {
+      text-align: center;
+      margin: 1.6rem 0 0.9rem;
+    }
+
+    .mag-section h3,
+    .mag-card h3 {
+      font-size: 1.2rem;
+      margin-bottom: 0.45rem;
+    }
+
+    .mag-section h3 {
+      margin-top: 1.1rem;
+    }
+
+    .mag-hero p,
+    .mag-section p,
+    .mag-card p,
+    .mag-card li,
+    .mag-section li {
+      color: var(--white-dim);
+      font-size: 0.95rem;
+      line-height: 1.7;
+    }
+
+    .mag-hero p {
+      max-width: 68ch;
+      margin: 0 auto;
+    }
+
+    .mag-section p + p,
+    .mag-card p + p {
+      margin-top: 0.6rem;
+    }
+
+    .mag-index {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.45rem;
+      justify-content: center;
+      margin-top: 1rem;
+      list-style: none;
+      padding: 0;
+    }
+
+    .mag-index a,
+    .mag-links a {
+      display: inline-block;
+      border: 1px solid var(--gold-dim);
+      background: var(--bg-card);
+      color: var(--white);
+      border-radius: 999px;
+      padding: 0.38rem 0.75rem;
+      font-size: 0.84rem;
+      text-decoration: none;
+      transition: all var(--transition);
+    }
+
+    .mag-index a:hover,
+    .mag-index a:focus-visible,
+    .mag-links a:hover,
+    .mag-links a:focus-visible {
+      border-color: var(--gold);
+      color: var(--gold-light);
+      outline: none;
+    }
+
+    .mag-canticle {
+      border-left: 3px solid var(--gold);
+      background: rgba(201,168,76,0.07);
+      border-radius: 0 10px 10px 0;
+      padding: 0.85rem 1rem;
+      margin: 0.8rem 0;
+      color: var(--white);
+      font-family: var(--font-serif);
+      font-size: 1.05rem;
+      line-height: 1.8;
+      white-space: pre-line;
+      overflow-wrap: anywhere;
+    }
+
+    .mag-canticle cite {
+      display: block;
+      margin-top: 0.7rem;
+      font-family: var(--font-sans, inherit);
+      font-size: 0.8rem;
+      color: var(--gold-light);
+      white-space: normal;
+    }
+
+    .mag-prayer {
+      border-left: 3px solid var(--gold);
+      background: rgba(201,168,76,0.07);
+      border-radius: 0 10px 10px 0;
+      padding: 0.85rem 1rem;
+      margin: 0.8rem 0;
+      color: var(--white);
+      font-family: var(--font-serif);
+      font-size: 1.02rem;
+      line-height: 1.75;
+      white-space: pre-line;
+      overflow-wrap: anywhere;
+    }
+
+    .mag-how {
+      margin: 0.5rem 0 0.4rem 1.2rem;
+    }
+
+    .mag-how li + li {
+      margin-top: 0.3rem;
+    }
+
+    .mag-note {
+      font-size: 0.86rem !important;
+      border: 1px dashed var(--gold-dim);
+      border-radius: 10px;
+      padding: 0.65rem 0.8rem;
+      margin-top: 0.7rem;
+      overflow-wrap: anywhere;
+    }
+
+    .mag-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.45rem;
+      margin-top: 0.7rem;
+    }
+
+    .mag-source {
+      font-size: 0.8rem !important;
+      margin-top: 0.6rem;
+    }
+
+    .mag-source a,
+    .mag-sources a {
+      color: var(--gold-light);
+    }
+
+    .mag-sources li {
+      margin-left: 1.1rem;
+    }
+  </style>
+</head>
+<body class="magnificat-page">
+  <header class="site-header">
+    <div class="header-inner">
+      <a href="/" class="site-logo back-link">
+        <span class="cross">✝</span>
+        <span class="logo-text">The Universal Prayer</span>
+      </a>
+      <button class="lang-toggle" id="langToggle" type="button" aria-label="Cambiar idioma / Switch language">EN</button>
+      <button class="hamburger" id="hamburgerBtn" type="button" aria-label="Menu"><span></span><span></span><span></span></button>
+    </div>
+  </header>
+
+  <main class="mag-wrap">
+    <section class="mag-hero">
+      <img src="/assets/images/magnificat-hero.svg" alt="María canta el Magníficat con las manos alzadas · Mary sings the Magnificat with raised hands" class="tup-hero-art" width="220" height="220" decoding="async" />
+      <p class="mag-eyebrow"><span data-lang="es">Lucas 1, 46 a 55 · El cántico de María</span><span data-lang="en" style="display:none">Luke 1:46-55 · The song of Mary</span></p>
+      <h1><span data-lang="es">El Magníficat</span><span data-lang="en" style="display:none">The Magnificat</span></h1>
+      <p data-lang="es">Es el canto de alabanza de la Virgen María en el Evangelio de Lucas. Lo pronuncia en casa de su pariente Isabel, al comienzo de su embarazo, y la Iglesia lo reza cada día al caer la tarde. Aquí lo tienes completo, con su explicación y una manera sencilla de hacerlo tuyo.</p>
+      <p data-lang="en" style="display:none">It is the song of praise of the Virgin Mary in the Gospel of Luke. She speaks it at the home of her relative Elizabeth, at the beginning of her pregnancy, and the Church prays it every day as evening falls. Here you have it in full, with its explanation and a simple way to make it your own.</p>
+      <ul class="mag-index" aria-label="Accesos rápidos / Quick links">
+        <li><a href="#cantico"><span data-lang="es">🎵 El cántico completo</span><span data-lang="en" style="display:none">🎵 The complete canticle</span></a></li>
+        <li><a href="#que-es"><span data-lang="es">📖 Qué es el Magníficat</span><span data-lang="en" style="display:none">📖 What the Magnificat is</span></a></li>
+        <li><a href="#temas"><span data-lang="es">🌿 Sus grandes temas</span><span data-lang="en" style="display:none">🌿 Its great themes</span></a></li>
+        <li><a href="#hoy"><span data-lang="es">🕯️ Cómo rezarlo hoy</span><span data-lang="en" style="display:none">🕯️ How to pray it today</span></a></li>
+        <li><a href="#oracion"><span data-lang="es">🙏 Una oración breve</span><span data-lang="en" style="display:none">🙏 A short prayer</span></a></li>
+      </ul>
+    </section>
+
+    <section class="mag-section" id="cantico" aria-labelledby="canticoTitle">
+      <h2 id="canticoTitle"><span data-lang="es">🎵 El cántico completo</span><span data-lang="en" style="display:none">🎵 The complete canticle</span></h2>
+      <p data-lang="es">María dijo:</p>
+      <p data-lang="en" style="display:none">And Mary said:</p>
+      <div class="mag-canticle" data-lang="es">46 «Proclama mi alma la grandeza del Señor,
+47 se alegra mi espíritu en Dios, mi salvador;
+48 porque ha mirado la humildad de su esclava.
+Desde ahora me felicitarán todas las generaciones,
+49 porque el Poderoso ha hecho obras grandes en mí: su nombre es santo,
+50 y su misericordia llega a sus fieles de generación en generación.
+51 Él hace proezas con su brazo:
+dispersa a los soberbios de corazón,
+52 derriba del trono a los poderosos
+y enaltece a los humildes,
+53 a los hambrientos los colma de bienes
+y a los ricos los despide vacíos.
+54 Auxilia a Israel, su siervo, acordándose de la misericordia
+55 —como lo había prometido a nuestros padres—
+en favor de Abrahán y su descendencia por siempre».<cite>Evangelio según san Lucas 1, 46 a 55, Biblia CEE (vatican.va)</cite></div>
+      <div class="mag-canticle" data-lang="en" style="display:none">46 “My soul proclaims the greatness of the Lord;
+47 my spirit rejoices in God my savior.
+48 For he has looked upon his handmaid’s lowliness;
+behold, from now on will all ages call me blessed.
+49 The Mighty One has done great things for me,
+and holy is his name.
+50 His mercy is from age to age
+to those who fear him.
+51 He has shown might with his arm,
+dispersed the arrogant of mind and heart.
+52 He has thrown down the rulers from their thrones
+but lifted up the lowly.
+53 The hungry he has filled with good things;
+the rich he has sent away empty.
+54 He has helped Israel his servant,
+remembering his mercy,
+55 according to his promise to our fathers,
+to Abraham and to his descendants forever.”<cite>Gospel according to Luke 1:46-55, New American Bible (USCCB)</cite></div>
+      <p data-lang="es">En la Liturgia de las Horas el cántico termina con el Gloria al Padre, como los salmos.</p>
+      <p data-lang="en" style="display:none">In the Liturgy of the Hours the canticle ends with the Glory Be to the Father, as the psalms do.</p>
+    </section>
+
+    <section class="mag-section" id="que-es" aria-labelledby="queEsTitle">
+      <h2 id="queEsTitle"><span data-lang="es">📖 Qué es el Magníficat</span><span data-lang="en" style="display:none">📖 What the Magnificat is</span></h2>
+      <p data-lang="es">El Magníficat es el cántico que María canta en el capítulo primero del Evangelio según san Lucas. Su nombre viene de la primera palabra del texto en latín, Magnificat, que significa proclama o engrandece. Todo el canto es eso: un alma pequeña que proclama lo grande que es Dios.</p>
+      <p data-lang="en" style="display:none">The Magnificat is the canticle that Mary sings in the first chapter of the Gospel according to Luke. Its name comes from the first word of the Latin text, Magnificat, which means proclaims or makes great. The whole song is just that: a little soul proclaiming how great God is.</p>
+      <p data-lang="es">La escena es la Visitación. María acaba de recibir el anuncio del ángel y lleva a Jesús en su vientre. Sin quedarse pensando en sí misma, sube de prisa a la montaña de Judá para servir a su pariente Isabel, que espera a Juan el Bautista ya en su vejez. Isabel la recibe llena del Espíritu Santo, la llama bendita entre las mujeres y la declara bienaventurada por haber creído. El Magníficat es la respuesta de María: no habla de sí misma, se vuelve alabanza.</p>
+      <p data-lang="en" style="display:none">The scene is the Visitation. Mary has just received the announcement of the angel and carries Jesus in her womb. Without stopping to think of herself, she sets out in haste to the hill country of Judah to serve her relative Elizabeth, who is expecting John the Baptist in her old age. Elizabeth receives her filled with the Holy Spirit, calls her blessed among women and declares her blessed for having believed. The Magnificat is the answer of Mary: she does not speak of herself, she turns into praise.</p>
+      <details class="tup-ref" data-lang="es"><summary>Leer el texto completo: Lucas 1, 39 a 45, la Visitación</summary><div class="tup-ref-body"><blockquote class="tup-ref-verse">39 En aquellos mismos días, María se levantó y se puso en camino de prisa hacia la montaña, a una ciudad de Judá; 40 entró en casa de Zacarías y saludó a Isabel. 41 Aconteció que, en cuanto Isabel oyó el saludo de María, saltó la criatura en su vientre. Se llenó Isabel de Espíritu Santo 42 y, levantando la voz, exclamó: «¡Bendita tú entre las mujeres, y bendito el fruto de tu vientre! 43 ¿Quién soy yo para que me visite la madre de mi Señor? 44 Pues, en cuanto tu saludo llegó a mis oídos, la criatura saltó de alegría en mi vientre. 45 Bienaventurada la que ha creído, porque lo que le ha dicho el Señor se cumplirá».<cite>Evangelio según san Lucas 1, 39 a 45, Biblia CEE (vatican.va)</cite></blockquote></div></details>
+      <details class="tup-ref" data-lang="en" style="display:none"><summary>Read the full text: Luke 1:39-45, the Visitation</summary><div class="tup-ref-body"><blockquote class="tup-ref-verse">39 During those days Mary set out and traveled to the hill country in haste to a town of Judah, 40 where she entered the house of Zechariah and greeted Elizabeth. 41 When Elizabeth heard Mary’s greeting, the infant leaped in her womb, and Elizabeth, filled with the holy Spirit, 42 cried out in a loud voice and said, “Most blessed are you among women, and blessed is the fruit of your womb. 43 And how does this happen to me, that the mother of my Lord should come to me? 44 For at the moment the sound of your greeting reached my ears, the infant in my womb leaped for joy. 45 Blessed are you who believed that what was spoken to you by the Lord would be fulfilled.”<cite>Gospel according to Luke 1:39-45, New American Bible (USCCB)</cite></blockquote></div></details>
+      <p data-lang="es">El canto de María se parece mucho al cántico de Ana, la madre de Samuel, en el Antiguo Testamento. Las dos son mujeres humildes a las que Dios miró, y las dos cantan la misma verdad: Dios derriba a los soberbios y levanta a los pequeños. María conoce la Escritura, la lleva en la memoria y reza con ella. Su canto nuevo está tejido con la oración de su pueblo.</p>
+      <p data-lang="en" style="display:none">The song of Mary closely resembles the canticle of Hannah, the mother of Samuel, in the Old Testament. Both are humble women whom God looked upon, and both sing the same truth: God casts down the proud and lifts up the little ones. Mary knows Scripture, carries it in her memory and prays with it. Her new song is woven with the prayer of her people.</p>
+      <details class="tup-ref" data-lang="es"><summary>Leer el texto completo: Primer libro de Samuel 2, 1 a 10, el cántico de Ana</summary><div class="tup-ref-body"><blockquote class="tup-ref-verse">1 Ana oró, diciendo: «Mi corazón se regocija en el Señor, mi poder se exalta por Dios. Mi boca se ríe de mis enemigos, porque gozo con tu salvación. 2 No hay santo como el Señor, ni otro fuera de ti, ni roca como nuestro Dios. 3 No multipliquéis discursos altivos, ni echéis por la boca arrogancias, porque el Señor es un Dios que sabe, él es quien pesa las acciones. 4 Se rompen los arcos de los valientes, mientras los cobardes se ciñen de valor. 5 Los hartos se contratan por el pan, mientras los hambrientos engordan; la mujer estéril da a luz siete hijos, mientras la madre de muchos queda baldía. 6 El Señor da la muerte y la vida, hunde en el abismo y levanta; 7 da la pobreza y la riqueza, humilla y enaltece. 8 Él levanta del polvo al desvalido, alza de la basura al pobre, para hacer que se siente entre príncipes y que herede un trono de gloria, pues del Señor son los pilares de la tierra, y sobre ellos afianzó el orbe. 9 Él guarda los pasos de sus amigos, mientras los malvados perecen en las tinieblas, porque el hombre no triunfa por su fuerza. 10 El Señor desbarata a sus contrarios, el Altísimo truena desde el cielo, el Señor juzga hasta el confín de la tierra. Él da fuerza a su Rey, exalta el poder de su Ungido».<cite>Primer libro de Samuel 2, 1 a 10, Biblia CEE (vatican.va)</cite></blockquote></div></details>
+      <details class="tup-ref" data-lang="en" style="display:none"><summary>Read the full text: First Book of Samuel 2:1-10, the canticle of Hannah</summary><div class="tup-ref-body"><blockquote class="tup-ref-verse">1 And Hannah prayed: “My heart exults in the LORD, my horn is exalted by my God. I have swallowed up my enemies; I rejoice in your victory. 2 There is no Holy One like the LORD; there is no Rock like our God. 3 Speak boastfully no longer, do not let arrogance issue from your mouths. For an all-knowing God is the LORD, a God who weighs actions. 4 The bows of the mighty are broken, while the tottering gird on strength. 5 The well-fed hire themselves out for bread, while the hungry no longer have to toil. The barren wife bears seven sons, while the mother of many languishes. 6 The LORD puts to death and gives life, casts down to Sheol and brings up again. 7 The LORD makes poor and makes rich, humbles, and also exalts. 8 He raises the needy from the dust; from the ash heap lifts up the poor, to seat them with nobles and make a glorious throne their heritage. For the pillars of the earth are the LORD’s, and he has set the world upon them. 9 He guards the footsteps of his faithful ones, but the wicked shall perish in the darkness; for not by strength does one prevail. 10 The LORD’s foes shall be shattered; the Most High in heaven thunders; the LORD judges the ends of the earth. May he give strength to his king, and exalt the horn of his anointed!”<cite>First Book of Samuel 2:1-10, New American Bible (USCCB)</cite></blockquote></div></details>
+    </section>
+
+    <section class="mag-section" id="temas" aria-labelledby="temasTitle">
+      <h2 id="temasTitle"><span data-lang="es">🌿 Sus grandes temas</span><span data-lang="en" style="display:none">🌿 Its great themes</span></h2>
+      <p data-lang="es">El cántico se puede recorrer en tres movimientos, y cada uno dice algo de Dios y algo de nosotros.</p>
+      <p data-lang="en" style="display:none">The canticle can be read in three movements, and each one says something about God and something about us.</p>
+      <h3><span data-lang="es">Dios mira a los humildes</span><span data-lang="en" style="display:none">God looks upon the humble</span></h3>
+      <p data-lang="es">María empieza por ella misma: Dios ha mirado la humildad de su esclava y el Poderoso ha hecho obras grandes en ella. La grandeza del canto no es de María, es de Dios, y por eso todas las generaciones la llamarán bienaventurada. El Magníficat enseña que Dios no busca a los importantes, sino a los que se reconocen pequeños y dejan sitio a su obra.</p>
+      <p data-lang="en" style="display:none">Mary begins with herself: God has looked upon the lowliness of his handmaid, and the Mighty One has done great things for her. The greatness of the song is not Mary’s, it is God’s, and that is why all ages will call her blessed. The Magnificat teaches that God does not seek the important, but those who know they are little and make room for his work.</p>
+      <h3><span data-lang="es">Dios pone el mundo al derecho</span><span data-lang="en" style="display:none">God sets the world right</span></h3>
+      <p data-lang="es">Con su brazo, Dios dispersa a los soberbios de corazón, derriba del trono a los poderosos y enaltece a los humildes, colma de bienes a los hambrientos y despide vacíos a los ricos. No es un programa político ni una amenaza: es la manera de actuar de Dios en toda la historia de la salvación, la misma que Jesús hará visible en cada página de su Evangelio, donde los últimos resultan primeros y los pequeños son los grandes del Reino.</p>
+      <p data-lang="en" style="display:none">With his arm, God scatters the arrogant of mind and heart, throws down the rulers from their thrones and lifts up the lowly, fills the hungry with good things and sends the rich away empty. It is not a political program and not a threat: it is the way God acts through the whole history of salvation, the same way Jesus will make visible on every page of his Gospel, where the last turn out first and the little ones are the great ones of the Kingdom.</p>
+      <h3><span data-lang="es">Su misericordia llega de generación en generación</span><span data-lang="en" style="display:none">His mercy reaches from age to age</span></h3>
+      <p data-lang="es">El canto termina mirando hacia atrás y hacia adelante. Dios auxilia a Israel, su siervo, acordándose de la misericordia prometida a nuestros padres, en favor de Abrahán y su descendencia por siempre. Lo que Dios hace en María cumple una promesa antigua, y su misericordia no se agota con una generación: llega a sus fieles de generación en generación, también a la nuestra, también a tu casa.</p>
+      <p data-lang="en" style="display:none">The song ends by looking backward and forward at once. God helps Israel his servant, remembering the mercy promised to our fathers, to Abraham and to his descendants forever. What God does in Mary fulfills an ancient promise, and his mercy is not spent on a single generation: it reaches those who fear him from age to age, our own generation as well, your own home as well.</p>
+    </section>
+
+    <section class="mag-section" id="hoy" aria-labelledby="hoyTitle">
+      <h2 id="hoyTitle"><span data-lang="es">🕯️ Cómo rezarlo hoy</span><span data-lang="en" style="display:none">🕯️ How to pray it today</span></h2>
+      <p data-lang="es">La Iglesia reza el Magníficat cada día en las Vísperas, la oración de la tarde de la Liturgia de las Horas. Es el cántico vespertino de la Iglesia: al terminar la jornada, los cristianos de todo el mundo hacen suyas las palabras de María y dan gracias por lo que Dios ha hecho, como ella lo hizo en casa de Isabel.</p>
+      <p data-lang="en" style="display:none">The Church prays the Magnificat every day at Vespers, the evening prayer of the Liturgy of the Hours. It is the evening canticle of the Church: at the close of the day, Christians all over the world make the words of Mary their own and give thanks for what God has done, as she did at the home of Elizabeth.</p>
+      <ol class="mag-how" data-lang="es">
+        <li>Rézalo al caer la tarde. Para empezar puede bastar una vez por semana, siempre a la misma hora.</li>
+        <li>Léelo despacio, versículo a versículo, y detente en la frase que más te toque ese día.</li>
+        <li>Vuelve el canto oración propia: nombra en voz baja las obras grandes que Dios ha hecho en ti.</li>
+        <li>Termina con el Gloria al Padre, como hace la Liturgia de las Horas.</li>
+      </ol>
+      <ol class="mag-how" data-lang="en" style="display:none">
+        <li>Pray it as evening falls. To begin, once a week may be enough, always at the same hour.</li>
+        <li>Read it slowly, verse by verse, and pause at the line that touches you most that day.</li>
+        <li>Turn the song into your own prayer: name quietly the great things God has done for you.</li>
+        <li>End with the Glory Be to the Father, as the Liturgy of the Hours does.</li>
+      </ol>
+      <p class="mag-note" data-lang="es">No hace falta sentir algo especial para rezarlo bien. María canta antes de ver cumplido todo lo prometido: su canto es fe, no un balance de resultados. Cantar con ella, también en los días grises, educa el corazón para reconocer a Dios en lo pequeño.</p>
+      <p class="mag-note" data-lang="en" style="display:none">You do not need to feel anything special to pray it well. Mary sings before seeing all that was promised fulfilled: her song is faith, not a balance sheet of results. Singing with her, on gray days as well, teaches the heart to recognize God in little things.</p>
+    </section>
+
+    <section class="mag-section" id="oracion" aria-labelledby="oracionTitle">
+      <h2 id="oracionTitle"><span data-lang="es">🙏 Una oración breve con el Magníficat</span><span data-lang="en" style="display:none">🙏 A short prayer with the Magnificat</span></h2>
+      <p data-lang="es">Oración propia de este sitio, inspirada en el cántico, para rezarla al terminar el día.</p>
+      <p data-lang="en" style="display:none">An original prayer of this site, inspired by the canticle, to pray at the end of the day.</p>
+      <div class="mag-prayer" id="oracion-magnificat-es" data-share-prayer="magnificat" data-lang="es">Señor, mi alma proclama tu grandeza.
+Tú has mirado mi pequeñez y has hecho obras grandes en mí.
+Derriba en mí todo orgullo, llena mi hambre de ti
+y no dejes que me vaya vacío.
+Que tu misericordia alcance a mi casa,
+de generación en generación,
+y que mi vida, como la de María,
+deje ver lo grande que eres tú. Amén.</div>
+      <div class="mag-prayer" id="oracion-magnificat-en" data-share-prayer="magnificat" data-lang="en" style="display:none">Lord, my soul proclaims your greatness.
+You have looked upon my lowliness and have done great things for me.
+Cast down every pride in me, fill my hunger for you,
+and do not let me go away empty.
+May your mercy reach my home,
+from generation to generation,
+and may my life, like Mary’s,
+let others see how great you are. Amen.</div>
+    </section>
+
+    <section class="mag-section" aria-labelledby="relatedTitle">
+      <h2 id="relatedTitle"><span data-lang="es">Lectura relacionada</span><span data-lang="en" style="display:none">Related reading</span></h2>
+      <p data-lang="es">El Magníficat es la oración de María por excelencia. En la página de la Virgen encontrarás su manto, sus devociones y cómo rezarlas paso a paso.</p>
+      <p data-lang="en" style="display:none">The Magnificat is the prayer of Mary par excellence. On the page of Our Lady you will find her mantle, her devotions and how to pray them step by step.</p>
+      <div class="mag-links">
+        <a href="/maria/"><span data-lang="es">💙 Bajo el manto de María</span><span data-lang="en" style="display:none">💙 Under Mary’s mantle</span></a>
+        <a href="/rosario/"><span data-lang="es">📿 Rosario interactivo</span><span data-lang="en" style="display:none">📿 Interactive Rosary</span></a>
+        <a href="/oraciones/#or-magnificat"><span data-lang="es">📜 El Magníficat en Oraciones básicas</span><span data-lang="en" style="display:none">📜 The Magnificat in Basic Prayers</span></a>
+      </div>
+    </section>
+
+    <section class="mag-section" aria-labelledby="sourcesTitle">
+      <h2 id="sourcesTitle"><span data-lang="es">Fuentes</span><span data-lang="en" style="display:none">Sources</span></h2>
+      <ul class="mag-sources">
+        <li><span data-lang="es">Evangelio según san Lucas 1, 39 a 55, Biblia CEE (vatican.va): texto completo en esta página</span><span data-lang="en" style="display:none">Gospel according to Luke 1:39-55, New American Bible (USCCB): full text on this page</span></li>
+        <li><span data-lang="es">Primer libro de Samuel 2, 1 a 10, Biblia CEE (vatican.va): texto completo en esta página</span><span data-lang="en" style="display:none">First Book of Samuel 2:1-10, New American Bible (USCCB): full text on this page</span></li>
+        <li><span data-lang="es">Liturgia de las Horas: el Magníficat es el cántico de las Vísperas de cada día</span><span data-lang="en" style="display:none">Liturgy of the Hours: the Magnificat is the canticle of Vespers each day</span></li>
+      </ul>
+      <p class="mag-source" data-lang="es">La oración breve de esta página es un texto propio para uso devocional, inspirado en el cántico de María.</p>
+      <p class="mag-source" data-lang="en" style="display:none">The short prayer on this page is an original text for devotional use, inspired by the canticle of Mary.</p>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <p data-lang="es">Un recurso devocional católico gratuito. Sin anuncios. Sin rastreo.</p>
+    <p data-lang="en" style="display:none">A free Catholic devotional resource. No ads. No tracking.</p>
+  </footer>
+
+  <script src="../assets/js/menu.js"></script>
+  <script src="../assets/js/native-share.js"></script>
+  <script src="../assets/js/prayer-share.js"></script>
+  <script>
+    (function () {
+      'use strict';
+      var LANG_KEY = 'tup_lang';
+      var TITLES = { es: 'El Magníficat: el cántico de María | The Universal Prayer', en: 'The Magnificat: the song of Mary | The Universal Prayer' };
+      var currentLang = window.tupPrayerShare.initialLanguage(LANG_KEY);
+      var toggle = document.getElementById('langToggle');
+
+      function applyLang() {
+        document.querySelectorAll('[data-lang]').forEach(function (el) {
+          el.style.display = el.dataset.lang === currentLang ? '' : 'none';
+        });
+        document.documentElement.lang = currentLang;
+        document.title = TITLES[currentLang];
+        toggle.textContent = currentLang === 'es' ? 'EN' : 'ES';
+      }
+
+      toggle.addEventListener('click', function () {
+        currentLang = currentLang === 'es' ? 'en' : 'es';
+        localStorage.setItem(LANG_KEY, currentLang);
+        applyLang();
+        window.dispatchEvent(new CustomEvent('tup:langchange', { detail: currentLang }));
+      });
+
+      applyLang();
+      window.tupPrayerShare.init();
+
+      if ('serviceWorker' in navigator) {
+        window.addEventListener('load', function () {
+          navigator.serviceWorker.register('/sw.js').catch(function (error) {
+            console.error('No se pudo registrar el service worker:', error);
+          });
+        });
+      }
+    })();
+  </script>
+</body>
+</html>
