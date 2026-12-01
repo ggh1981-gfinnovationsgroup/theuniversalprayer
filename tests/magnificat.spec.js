@@ -25,6 +25,28 @@ test.describe('El Magníficat: el cántico de María', () => {
     await expect(canticle.locator('cite')).toContainText('Evangelio según san Lucas 1, 46 a 55, Biblia CEE (vatican.va)');
   });
 
+  test('incluye La Magnífica, la forma popular en que se reza el cántico', async ({ page }) => {
+    const tradicional = page.locator('#magnifica-tradicional-es');
+    await expect(tradicional).toBeVisible();
+    await expect(tradicional).toContainText('Glorifica mi alma al Señor');
+    await expect(tradicional).toContainText('me tendrá por dichosa y feliz');
+    await expect(tradicional).toContainText('cosas grandes y maravillosas');
+    await expect(tradicional).toContainText('a los ricos dejó sin cosa alguna');
+    await expect(tradicional).toContainText('por los siglos de los siglos');
+    await expect(tradicional.locator('cite')).toContainText('Desde la Fe');
+    await expect(page.locator('#cantico')).toContainText('tal como la reza el pueblo');
+  });
+
+  test('muestra La Magnífica en inglés al cambiar el idioma', async ({ page }) => {
+    await page.locator('#langToggle').click();
+    const tradicional = page.locator('#magnifica-tradicional-en');
+    await expect(tradicional).toBeVisible();
+    await expect(tradicional).toContainText('My soul glorifies the Lord');
+    await expect(tradicional).toContainText('great and marvelous things in my favor');
+    await expect(tradicional).toContainText('left the rich with nothing at all');
+    await expect(page.locator('#magnifica-tradicional-es')).toBeHidden();
+  });
+
   test('explica la Visitación, los temas y las Vísperas, y enlaza a María', async ({ page }) => {
     await expect(page.locator('#que-es')).toContainText('Visitación');
     await expect(page.locator('#que-es')).toContainText('cántico de Ana');
