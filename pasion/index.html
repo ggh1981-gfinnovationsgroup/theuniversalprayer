@@ -1,0 +1,497 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>La Pasión de Cristo: del Huerto a la Cruz | The Universal Prayer</title>
+  <meta name="description" content="La Pasión de Cristo completa y contemplada con esperanza: la agonía en el huerto, el juicio ante Pilato, el camino del Calvario, las siete palabras, la muerte y la sepultura, con los textos completos de los Evangelios en español e inglés." />
+  <meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="La Pasión de Cristo: del Huerto a la Cruz | The Universal Prayer" />
+  <meta property="og:description" content="El camino de Jesús desde Getsemaní hasta el sepulcro, con los pasajes completos de los Evangelios y una guía sencilla para contemplarlo hoy." />
+  <meta property="og:url" content="https://www.theuniversalprayer.com/pasion/" />
+  <meta property="og:image" content="https://www.theuniversalprayer.com/assets/images/icon.svg" />
+  <link rel="canonical" href="https://www.theuniversalprayer.com/pasion/" />
+  <meta name="theme-color" content="#c9a84c" />
+  <link rel="manifest" href="/manifest.json" />
+  <link rel="apple-touch-icon" href="/assets/images/icon.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Lato:wght@300;400;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../assets/css/styles.css" />
+  <style>
+    body.pasion-page {
+      min-height: 100dvh;
+      background:
+        radial-gradient(1000px 600px at 50% -120px, rgba(150,60,45,0.20), transparent 60%),
+        radial-gradient(900px 520px at 90% 0%, rgba(201,168,76,0.12), transparent 48%),
+        var(--bg);
+    }
+
+    .pas-wrap {
+      max-width: 980px;
+      margin: 0 auto;
+      padding: 1.4rem 1rem 4rem;
+    }
+
+    .pas-section[id],
+    .pas-card[id] {
+      scroll-margin-top: 5.5rem;
+    }
+
+    @media (max-width: 374px) {
+      .pas-section[id],
+      .pas-card[id] {
+        scroll-margin-top: 7.25rem;
+      }
+    }
+
+    .pas-hero,
+    .pas-section,
+    .pas-card {
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      background: linear-gradient(180deg, rgba(150,60,45,0.10), rgba(22,27,46,0.90));
+      padding: 1.2rem;
+      margin-bottom: 1rem;
+    }
+
+    .pas-hero {
+      position: relative;
+      overflow: hidden;
+      text-align: center;
+      padding: 1.8rem 1.2rem;
+    }
+
+    .pas-hero::before {
+      content: '✦  ✝  ✦';
+      position: absolute;
+      top: 0.9rem;
+      left: 50%;
+      transform: translateX(-50%);
+      color: rgba(231,207,136,0.28);
+      letter-spacing: 0.9em;
+      font-size: 0.72rem;
+      pointer-events: none;
+    }
+
+    .pas-eyebrow {
+      color: var(--gold);
+      letter-spacing: 0.14em;
+      font-size: 0.72rem;
+      text-transform: uppercase;
+      margin: 0.8rem 0 0.4rem;
+    }
+
+    .pas-hero h1,
+    .pas-section h2,
+    .pas-heading,
+    .pas-section h3,
+    .pas-card h3 {
+      font-family: var(--font-serif);
+      color: var(--gold-light);
+      line-height: 1.2;
+    }
+
+    .pas-hero h1 {
+      font-size: clamp(1.7rem, 3.6vw, 2.7rem);
+      margin-bottom: 0.6rem;
+    }
+
+    .pas-section h2,
+    .pas-heading {
+      font-size: clamp(1.25rem, 2.4vw, 1.6rem);
+      margin-bottom: 0.6rem;
+    }
+
+    .pas-heading {
+      text-align: center;
+      margin: 1.6rem 0 0.9rem;
+    }
+
+    .pas-section h3,
+    .pas-card h3 {
+      font-size: 1.2rem;
+      margin-bottom: 0.45rem;
+    }
+
+    .pas-section h3 {
+      margin-top: 1.1rem;
+    }
+
+    .pas-hero p,
+    .pas-section p,
+    .pas-card p,
+    .pas-card li,
+    .pas-section li {
+      color: var(--white-dim);
+      font-size: 0.95rem;
+      line-height: 1.7;
+    }
+
+    .pas-hero p {
+      max-width: 68ch;
+      margin: 0 auto;
+    }
+
+    .pas-section p + p,
+    .pas-card p + p {
+      margin-top: 0.6rem;
+    }
+
+    .pas-index {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.45rem;
+      justify-content: center;
+      margin-top: 1rem;
+      list-style: none;
+      padding: 0;
+    }
+
+    .pas-index a,
+    .pas-links a {
+      display: inline-block;
+      border: 1px solid var(--gold-dim);
+      background: var(--bg-card);
+      color: var(--white);
+      border-radius: 999px;
+      padding: 0.38rem 0.75rem;
+      font-size: 0.84rem;
+      text-decoration: none;
+      transition: all var(--transition);
+    }
+
+    .pas-index a:hover,
+    .pas-index a:focus-visible,
+    .pas-links a:hover,
+    .pas-links a:focus-visible {
+      border-color: var(--gold);
+      color: var(--gold-light);
+      outline: none;
+    }
+
+    .pas-passage {
+      border-left: 3px solid var(--gold);
+      background: rgba(201,168,76,0.07);
+      border-radius: 0 10px 10px 0;
+      padding: 0.85rem 1rem;
+      margin: 0.8rem 0;
+      color: var(--white);
+      font-family: var(--font-serif);
+      font-size: 1.02rem;
+      line-height: 1.8;
+      overflow-wrap: anywhere;
+    }
+
+    .pas-passage cite {
+      display: block;
+      margin-top: 0.7rem;
+      font-family: var(--font-sans, inherit);
+      font-size: 0.8rem;
+      color: var(--gold-light);
+    }
+
+    .pas-words {
+      border-left: 3px solid var(--gold);
+      background: rgba(201,168,76,0.07);
+      border-radius: 0 10px 10px 0;
+      padding: 0.85rem 1rem;
+      margin: 0.8rem 0;
+      color: var(--white);
+      font-family: var(--font-serif);
+      font-size: 1.05rem;
+      line-height: 1.8;
+      overflow-wrap: anywhere;
+    }
+
+    .pas-words p {
+      color: var(--white);
+      font-family: var(--font-serif);
+      font-size: 1.05rem;
+      line-height: 1.8;
+    }
+
+    .pas-words p + p {
+      margin-top: 0.55rem;
+    }
+
+    .pas-words .pas-ref {
+      font-family: var(--font-sans, inherit);
+      font-size: 0.8rem;
+      color: var(--gold-light);
+      white-space: nowrap;
+    }
+
+    .pas-words cite {
+      display: block;
+      margin-top: 0.7rem;
+      font-family: var(--font-sans, inherit);
+      font-size: 0.8rem;
+      color: var(--gold-light);
+    }
+
+    .pas-prayer {
+      border-left: 3px solid var(--gold);
+      background: rgba(201,168,76,0.07);
+      border-radius: 0 10px 10px 0;
+      padding: 0.85rem 1rem;
+      margin: 0.8rem 0;
+      color: var(--white);
+      font-family: var(--font-serif);
+      font-size: 1.02rem;
+      line-height: 1.75;
+      white-space: pre-line;
+      overflow-wrap: anywhere;
+    }
+
+    .pas-how {
+      margin: 0.5rem 0 0.4rem 1.2rem;
+    }
+
+    .pas-how li + li {
+      margin-top: 0.3rem;
+    }
+
+    .pas-note {
+      font-size: 0.86rem !important;
+      border: 1px dashed var(--gold-dim);
+      border-radius: 10px;
+      padding: 0.65rem 0.8rem;
+      margin-top: 0.7rem;
+      overflow-wrap: anywhere;
+    }
+
+    .pas-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.45rem;
+      margin-top: 0.7rem;
+    }
+
+    .pas-source {
+      font-size: 0.8rem !important;
+      margin-top: 0.6rem;
+    }
+
+    .pas-source a,
+    .pas-sources a {
+      color: var(--gold-light);
+    }
+
+    .pas-sources li {
+      margin-left: 1.1rem;
+    }
+  </style>
+</head>
+<body class="pasion-page">
+  <header class="site-header">
+    <div class="header-inner">
+      <a href="/" class="site-logo back-link">
+        <span class="cross">✝</span>
+        <span class="logo-text">The Universal Prayer</span>
+      </a>
+      <button class="lang-toggle" id="langToggle" type="button" aria-label="Cambiar idioma / Switch language">EN</button>
+      <button class="hamburger" id="hamburgerBtn" type="button" aria-label="Menu"><span></span><span></span><span></span></button>
+    </div>
+  </header>
+
+  <main class="pas-wrap">
+    <section class="pas-hero">
+      <img src="/assets/images/pasion-hero.svg" alt="La cruz en el monte al atardecer · The cross on the hill at dusk" class="tup-hero-art" width="220" height="220" decoding="async" />
+      <p class="pas-eyebrow"><span data-lang="es">Del Huerto de los Olivos al sepulcro nuevo</span><span data-lang="en" style="display:none">From the Garden of Olives to the new tomb</span></p>
+      <h1><span data-lang="es">La Pasión de Cristo</span><span data-lang="en" style="display:none">The Passion of Christ</span></h1>
+      <p data-lang="es">Es el camino de Jesús desde la oración en el huerto hasta la cruz y el sepulcro, recorrido por amor a nosotros. Aquí lo contemplamos entero, con los textos completos de los Evangelios, despacio y con esperanza, porque esta historia no termina en el sepulcro.</p>
+      <p data-lang="en" style="display:none">It is the road of Jesus from his prayer in the garden to the cross and the tomb, walked out of love for us. Here we contemplate it whole, with the complete texts of the Gospels, slowly and with hope, because this story does not end at the tomb.</p>
+      <ul class="pas-index" aria-label="Accesos rápidos / Quick links">
+        <li><a href="#que-es"><span data-lang="es">📖 Qué es la Pasión</span><span data-lang="en" style="display:none">📖 What the Passion is</span></a></li>
+        <li><a href="#huerto"><span data-lang="es">🌿 La agonía en el huerto</span><span data-lang="en" style="display:none">🌿 The agony in the garden</span></a></li>
+        <li><a href="#juicio"><span data-lang="es">⚖️ El juicio ante Pilato</span><span data-lang="en" style="display:none">⚖️ The trial before Pilate</span></a></li>
+        <li><a href="#calvario"><span data-lang="es">✝️ Camino y crucifixión</span><span data-lang="en" style="display:none">✝️ The way and the crucifixion</span></a></li>
+        <li><a href="#palabras"><span data-lang="es">🕯️ Las siete palabras</span><span data-lang="en" style="display:none">🕯️ The seven last words</span></a></li>
+        <li><a href="#sepultura"><span data-lang="es">🌅 Muerte y sepultura</span><span data-lang="en" style="display:none">🌅 Death and burial</span></a></li>
+        <li><a href="#hoy"><span data-lang="es">🙏 Contemplarla hoy</span><span data-lang="en" style="display:none">🙏 Contemplating it today</span></a></li>
+      </ul>
+    </section>
+
+    <section class="pas-section" id="que-es" aria-labelledby="queEsTitle">
+      <h2 id="queEsTitle"><span data-lang="es">📖 Qué es la Pasión</span><span data-lang="en" style="display:none">📖 What the Passion is</span></h2>
+      <p data-lang="es">La Iglesia llama Pasión a las últimas horas de Jesús en la tierra: la oración angustiada en el huerto de Getsemaní, el prendimiento, los juicios, la subida al Calvario cargando la cruz, la crucifixión, la muerte y la sepultura. Los cuatro Evangelios la cuentan con detalle, y la fe cristiana la contempla desde siempre como el corazón del amor de Dios, porque en ella el Hijo entrega su vida libremente por todos.</p>
+      <p data-lang="en" style="display:none">The Church calls the Passion the final hours of Jesus on earth: the anguished prayer in the garden of Gethsemane, the arrest, the trials, the climb to Calvary carrying the cross, the crucifixion, the death and the burial. The four Gospels tell it in detail, and Christian faith has always contemplated it as the heart of the love of God, because in it the Son freely gives his life for all.</p>
+      <p data-lang="es">Contemplar la Pasión no es buscar tristeza ni recrearse en el dolor. Es mirar de frente cuánto nos ha amado Dios y dejar que ese amor nos mueva a la gratitud, a la conversión y a la confianza. Por eso la Iglesia la recorre en oración cada año en la Semana Santa y cada semana en el Vía Crucis de los viernes. Y por eso esta página la presenta con reverencia y con esperanza: el sepulcro no es la última palabra, porque al tercer día llega la Resurrección.</p>
+      <p data-lang="en" style="display:none">To contemplate the Passion is not to seek sadness or to dwell morbidly on pain. It is to look squarely at how much God has loved us and to let that love move us to gratitude, to conversion and to trust. That is why the Church walks it in prayer each year in Holy Week and each week in the Way of the Cross on Fridays. And that is why this page presents it with reverence and with hope: the tomb is not the last word, because on the third day comes the Resurrection.</p>
+      <p data-lang="es">El camino tiene un orden que ayuda a rezarlo. Primero el huerto, donde Jesús ora y acepta la voluntad del Padre. Después el prendimiento y los juicios, donde sufre la injusticia en silencio. Luego el camino del Calvario y la cruz, donde perdona y promete el paraíso. Al final, la muerte y la sepultura, donde todo parece acabado y sin embargo Dios ya prepara la mañana de Pascua. En esta página recorremos ese orden con los textos completos de los Evangelios.</p>
+      <p data-lang="en" style="display:none">The road has an order that helps us pray it. First the garden, where Jesus prays and accepts the will of the Father. Then the arrest and the trials, where he suffers injustice in silence. Then the way to Calvary and the cross, where he forgives and promises paradise. At the end, the death and the burial, where everything seems finished and yet God is already preparing the morning of Easter. On this page we walk that order with the complete texts of the Gospels.</p>
+    </section>
+
+    <section class="pas-section" id="huerto" aria-labelledby="huertoTitle">
+      <h2 id="huertoTitle"><span data-lang="es">🌿 La agonía en el huerto</span><span data-lang="en" style="display:none">🌿 The agony in the garden</span></h2>
+      <p data-lang="es">Después de la última cena, Jesús sale con sus discípulos al monte de los Olivos y entra en un huerto llamado Getsemaní. Allí siente tristeza y angustia hasta la muerte, y ora postrado en tierra pidiendo al Padre que, si es posible, pase de él ese cáliz, pero aceptando su voluntad. Tres veces vuelve a sus discípulos y los encuentra dormidos. Su oración nos enseña a orar en la noche difícil: con verdad, con confianza y con entrega.</p>
+      <p data-lang="en" style="display:none">After the last supper, Jesus goes out with his disciples to the Mount of Olives and enters a garden called Gethsemane. There he feels sorrow and distress even to death, and he prays prostrate on the ground asking the Father that, if it is possible, this cup might pass from him, while accepting his will. Three times he returns to his disciples and finds them asleep. His prayer teaches us how to pray in a hard night: with honesty, with trust and with surrender.</p>
+      <div class="pas-passage" data-lang="es">36 Entonces Jesús fue con ellos a un huerto, llamado Getsemaní, y dijo a los discípulos: «Sentaos aquí, mientras voy allá a orar». 37 Y llevándose a Pedro y a los dos hijos de Zebedeo, empezó a sentir tristeza y angustia. 38 Entonces les dijo: «Mi alma está triste hasta la muerte; quedaos aquí y velad conmigo». 39 Y adelantándose un poco cayó rostro en tierra y oraba diciendo: «Padre mío, si es posible, que pase de mí este cáliz. Pero no se haga como yo quiero, sino como quieres tú». 40 Y volvió a los discípulos y los encontró dormidos. Dijo a Pedro: «¿No habéis podido velar una hora conmigo? 41 Velad y orad para no caer en la tentación, pues el espíritu está pronto, pero la carne es débil». 42 De nuevo se apartó por segunda vez y oraba diciendo: «Padre mío, si este cáliz no puede pasar sin que yo lo beba, hágase tu voluntad». 43 Y viniendo otra vez, los encontró dormidos, porque sus ojos se cerraban de sueño. 44 Dejándolos de nuevo, por tercera vez oraba repitiendo las mismas palabras. 45 Volvió a los discípulos, los encontró dormidos y les dijo: «Ya podéis dormir y descansar. Mirad, está cerca la hora y el Hijo del hombre va a ser entregado en manos de los pecadores. 46 ¡Levantaos, vamos! Ya está cerca el que me entrega».<cite>Evangelio según san Mateo 26, 36 a 46, Biblia CEE (vatican.va)</cite></div>
+      <div class="pas-passage" data-lang="en" style="display:none">36 Then Jesus came with them to a place called Gethsemane, and he said to his disciples, “Sit here while I go over there and pray.” 37 He took along Peter and the two sons of Zebedee, and began to feel sorrow and distress. 38 Then he said to them, “My soul is sorrowful even to death. Remain here and keep watch with me.” 39 He advanced a little and fell prostrate in prayer, saying, “My Father, if it is possible, let this cup pass from me; yet, not as I will, but as you will.” 40 When he returned to his disciples he found them asleep. He said to Peter, “So you could not keep watch with me for one hour? 41 Watch and pray that you may not undergo the test. The spirit is willing, but the flesh is weak.” 42 Withdrawing a second time, he prayed again, “My Father, if it is not possible that this cup pass without my drinking it, your will be done!” 43 Then he returned once more and found them asleep, for they could not keep their eyes open. 44 He left them and withdrew again and prayed a third time, saying the same thing again. 45 Then he returned to his disciples and said to them, “Are you still sleeping and taking your rest? Behold, the hour is at hand when the Son of Man is to be handed over to sinners. 46 Get up, let us go. Look, my betrayer is at hand.”<cite>Gospel according to Matthew 26:36-46, New American Bible (USCCB)</cite></div>
+    </section>
+
+    <section class="pas-section" id="juicio" aria-labelledby="juicioTitle">
+      <h2 id="juicioTitle"><span data-lang="es">⚖️ El prendimiento y los juicios</span><span data-lang="en" style="display:none">⚖️ The arrest and the trials</span></h2>
+      <p data-lang="es">Judas llega al huerto con un grupo armado y entrega a Jesús con un beso. Los guardias lo prenden y lo llevan primero ante Anás y después ante Caifás, el sumo sacerdote, donde el Sanedrín busca testigos falsos contra él. Jesús declara que es el Mesías, el Hijo de Dios, y el consejo lo declara reo de muerte. Mientras tanto, Pedro, que lo seguía de lejos, lo niega tres veces antes de que cante el gallo, tal como Jesús lo había anunciado, y llora amargamente. Después Jesús es llevado ante Herodes, que se burla de él y lo devuelve a Pilato, y los soldados lo azotan y lo coronan de espinas entre burlas.</p>
+      <p data-lang="en" style="display:none">Judas arrives at the garden with an armed crowd and hands Jesus over with a kiss. The guards seize him and take him first before Annas and then before Caiaphas, the high priest, where the Sanhedrin looks for false witnesses against him. Jesus declares that he is the Messiah, the Son of God, and the council declares him deserving of death. Meanwhile Peter, who followed him at a distance, denies him three times before the cock crows, just as Jesus had foretold, and weeps bitterly. Afterward Jesus is taken before Herod, who mocks him and sends him back to Pilate, and the soldiers scourge him and crown him with thorns amid ridicule.</p>
+      <p data-lang="es">El momento central de los juicios es el encuentro con Pilato, el gobernador romano. Solo él puede condenar a muerte, y su diálogo con Jesús deja una de las preguntas más grandes del Evangelio: ¿qué es la verdad? Jesús se presenta como rey, pero de un reino que no es de este mundo. Reproducimos completo ese pasaje según el Evangelio de Juan.</p>
+      <p data-lang="en" style="display:none">The central moment of the trials is the meeting with Pilate, the Roman governor. Only he can condemn to death, and his dialogue with Jesus leaves one of the greatest questions of the Gospel: what is truth? Jesus presents himself as a king, but of a kingdom that does not belong to this world. We reproduce that passage in full from the Gospel of John.</p>
+      <div class="pas-passage" data-lang="es">28 Llevaron a Jesús de casa de Caifás al pretorio. Era el amanecer, y ellos no entraron en el pretorio para no incurrir en impureza y poder así comer la Pascua. 29 Salió Pilato afuera, adonde estaban ellos, y dijo: «¿Qué acusación presentáis contra este hombre?». 30 Le contestaron: «Si este no fuera un malhechor, no te lo entregaríamos». 31 Pilato les dijo: «Lleváoslo vosotros y juzgadlo según vuestra ley». Los judíos le dijeron: «No estamos autorizados para dar muerte a nadie». 32 Y así se cumplió lo que había dicho Jesús, indicando de qué muerte iba a morir. 33 Entró otra vez Pilato en el pretorio, llamó a Jesús y le dijo: «¿Eres tú el rey de los judíos?». 34 Jesús le contestó: «¿Dices eso por tu cuenta o te lo han dicho otros de mí?». 35 Pilato replicó: «¿Acaso soy yo judío? Tu gente y los sumos sacerdotes te han entregado a mí; ¿qué has hecho?». 36 Jesús le contestó: «Mi reino no es de este mundo. Si mi reino fuera de este mundo, mi guardia habría luchado para que no cayera en manos de los judíos. Pero mi reino no es de aquí». 37 Pilato le dijo: «Entonces, ¿tú eres rey?». Jesús le contestó: «Tú lo dices: soy rey. Yo para esto he nacido y para esto he venido al mundo: para dar testimonio de la verdad. Todo el que es de la verdad escucha mi voz». 38 Pilato le dijo: «Y ¿qué es la verdad?». Dicho esto, salió otra vez adonde estaban los judíos y les dijo: «Yo no encuentro en él ninguna culpa. 39 Es costumbre entre vosotros que por Pascua ponga a uno en libertad. ¿Queréis que os suelte al rey de los judíos?». 40 Volvieron a gritar: «A ese no, a Barrabás». El tal Barrabás era un bandido.<cite>Evangelio según san Juan 18, 28 a 40, Biblia CEE (vatican.va)</cite></div>
+      <div class="pas-passage" data-lang="en" style="display:none">28 Then they brought Jesus from Caiaphas to the praetorium. It was morning. And they themselves did not enter the praetorium, in order not to be defiled so that they could eat the Passover. 29 So Pilate came out to them and said, “What charge do you bring [against] this man?” 30 They answered and said to him, “If he were not a criminal, we would not have handed him over to you.” 31 At this, Pilate said to them, “Take him yourselves, and judge him according to your law.” The Jews answered him, “We do not have the right to execute anyone,” 32 in order that the word of Jesus might be fulfilled that he said indicating the kind of death he would die. 33 So Pilate went back into the praetorium and summoned Jesus and said to him, “Are you the King of the Jews?” 34 Jesus answered, “Do you say this on your own or have others told you about me?” 35 Pilate answered, “I am not a Jew, am I? Your own nation and the chief priests handed you over to me. What have you done?” 36 Jesus answered, “My kingdom does not belong to this world. If my kingdom did belong to this world, my attendants [would] be fighting to keep me from being handed over to the Jews. But as it is, my kingdom is not here.” 37 So Pilate said to him, “Then you are a king?” Jesus answered, “You say I am a king. For this I was born and for this I came into the world, to testify to the truth. Everyone who belongs to the truth listens to my voice.” 38 Pilate said to him, “What is truth?” When he had said this, he again went out to the Jews and said to them, “I find no guilt in him. 39 But you have a custom that I release one prisoner to you at Passover. Do you want me to release to you the King of the Jews?” 40 They cried out again, “Not this one but Barabbas!” Now Barabbas was a revolutionary.<cite>Gospel according to John 18:28-40, New American Bible (USCCB)</cite></div>
+      <p data-lang="es">Pilato, aun declarando que no encuentra culpa en Jesús, cede ante el griterío y lo entrega para que lo crucifiquen, mientras suelta a Barrabás. Así se cumple el camino que Jesús había aceptado en el huerto.</p>
+      <p data-lang="en" style="display:none">Pilate, even while declaring that he finds no guilt in Jesus, gives in to the shouting and hands him over to be crucified, while releasing Barabbas. In this way the road that Jesus had accepted in the garden is fulfilled.</p>
+    </section>
+
+    <section class="pas-section" id="calvario" aria-labelledby="calvarioTitle">
+      <h2 id="calvarioTitle"><span data-lang="es">✝️ Camino del Calvario y crucifixión</span><span data-lang="en" style="display:none">✝️ The way to Calvary and the crucifixion</span></h2>
+      <p data-lang="es">Jesús sale hacia el Calvario y un hombre de Cirene, llamado Simón, es obligado a llevar la cruz detrás de él. Una multitud lo sigue, con mujeres que lloran por él, y Jesús les habla con palabras serias y llenas de compasión. Al llegar al lugar llamado la Calavera lo crucifican entre dos malhechores. Desde la cruz, Jesús perdona a los que lo crucifican y promete el paraíso al ladrón arrepentido que se confía a él. El Evangelio de Lucas lo cuenta así, completo.</p>
+      <p data-lang="en" style="display:none">Jesus goes out toward Calvary and a man of Cyrene, named Simon, is pressed into carrying the cross behind him. A crowd follows him, with women who weep for him, and Jesus speaks to them with words that are serious and full of compassion. When they reach the place called the Skull they crucify him between two criminals. From the cross, Jesus forgives those who crucify him and promises paradise to the repentant thief who entrusts himself to him. The Gospel of Luke tells it this way, in full.</p>
+      <div class="pas-passage" data-lang="es">26 Mientras lo conducían, echaron mano de un cierto Simón de Cirene, que volvía del campo, y le cargaron la cruz, para que la llevase detrás de Jesús. 27 Lo seguía un gran gentío del pueblo, y de mujeres que se golpeaban el pecho y lanzaban lamentos por él. 28 Jesús se volvió hacia ellas y les dijo: «Hijas de Jerusalén, no lloréis por mí, llorad por vosotras y por vuestros hijos, 29 porque mirad que vienen días en los que dirán: “Bienaventuradas las estériles y los vientres que no han dado a luz y los pechos que no han criado”. 30 Entonces empezarán a decirles a los montes: “Caed sobre nosotros”, y a las colinas: “Cubridnos”; 31 porque, si esto hacen con el leño verde, ¿qué harán con el seco?». 32 Conducían también a otros dos malhechores para ajusticiarlos con él. 33 Y cuando llegaron al lugar llamado «La Calavera», lo crucificaron allí, a él y a los malhechores, uno a la derecha y otro a la izquierda. 34 Jesús decía: «Padre, perdónalos, porque no saben lo que hacen». Hicieron lotes con sus ropas y los echaron a suerte. 35 El pueblo estaba mirando, pero los magistrados le hacían muecas diciendo: «A otros ha salvado; que se salve a sí mismo, si él es el Mesías de Dios, el Elegido». 36 Se burlaban de él también los soldados, que se acercaban y le ofrecían vinagre, 37 diciendo: «Si eres tú el rey de los judíos, sálvate a ti mismo». 38 Había también por encima de él un letrero: «Este es el rey de los judíos». 39 Uno de los malhechores crucificados lo insultaba diciendo: «¿No eres tú el Mesías? Sálvate a ti mismo y a nosotros». 40 Pero el otro, respondiéndole e increpándolo, le decía: «¿Ni siquiera temes tú a Dios, estando en la misma condena? 41 Nosotros, en verdad, lo estamos justamente, porque recibimos el justo pago de lo que hicimos; en cambio, este no ha hecho nada malo». 42 Y decía: «Jesús, acuérdate de mí cuando llegues a tu reino». 43 Jesús le dijo: «En verdad te digo: hoy estarás conmigo en el paraíso».<cite>Evangelio según san Lucas 23, 26 a 43, Biblia CEE (vatican.va)</cite></div>
+      <div class="pas-passage" data-lang="en" style="display:none">26 As they led him away they took hold of a certain Simon, a Cyrenian, who was coming in from the country; and after laying the cross on him, they made him carry it behind Jesus. 27 A large crowd of people followed Jesus, including many women who mourned and lamented him. 28 Jesus turned to them and said, “Daughters of Jerusalem, do not weep for me; weep instead for yourselves and for your children, 29 for indeed, the days are coming when people will say, ‘Blessed are the barren, the wombs that never bore and the breasts that never nursed.’ 30 At that time people will say to the mountains, ‘Fall upon us!’ and to the hills, ‘Cover us!’ 31 for if these things are done when the wood is green what will happen when it is dry?” 32 Now two others, both criminals, were led away with him to be executed. 33 When they came to the place called the Skull, they crucified him and the criminals there, one on his right, the other on his left. 34 [Then Jesus said, “Father, forgive them, they know not what they do.”] They divided his garments by casting lots. 35 The people stood by and watched; the rulers, meanwhile, sneered at him and said, “He saved others, let him save himself if he is the chosen one, the Messiah of God.” 36 Even the soldiers jeered at him. As they approached to offer him wine 37 they called out, “If you are King of the Jews, save yourself.” 38 Above him there was an inscription that read, “This is the King of the Jews.” 39 Now one of the criminals hanging there reviled Jesus, saying, “Are you not the Messiah? Save yourself and us.” 40 The other, however, rebuking him, said in reply, “Have you no fear of God, for you are subject to the same condemnation? 41 And indeed, we have been condemned justly, for the sentence we received corresponds to our crimes, but this man has done nothing criminal.” 42 Then he said, “Jesus, remember me when you come into your kingdom.” 43 He replied to him, “Amen, I say to you, today you will be with me in Paradise.”<cite>Gospel according to Luke 23:26-43, New American Bible (USCCB)</cite></div>
+    </section>
+
+    <section class="pas-section" id="palabras" aria-labelledby="palabrasTitle">
+      <h2 id="palabrasTitle"><span data-lang="es">🕯️ Las siete palabras</span><span data-lang="en" style="display:none">🕯️ The seven last words</span></h2>
+      <p data-lang="es">La tradición de la Iglesia recoge siete frases que Jesús pronunció desde la cruz, repartidas entre los cuatro Evangelios. Son su testamento de amor: perdona, promete, entrega a su Madre, reza con el salmo, tiene sed, cumple su misión y se abandona en las manos del Padre. Las reunimos aquí en su orden tradicional, cada una con su referencia, para rezarlas despacio.</p>
+      <p data-lang="en" style="display:none">The tradition of the Church gathers seven sayings that Jesus spoke from the cross, spread across the four Gospels. They are his testament of love: he forgives, he promises, he gives us his Mother, he prays with the psalm, he thirsts, he fulfills his mission and he surrenders himself into the hands of the Father. We gather them here in their traditional order, each with its reference, to pray them slowly.</p>
+      <div class="pas-words" data-lang="es">
+        <p>Primera palabra: «Padre, perdónalos, porque no saben lo que hacen». <span class="pas-ref">(Lucas 23, 34)</span></p>
+        <p>Segunda palabra: «En verdad te digo: hoy estarás conmigo en el paraíso». <span class="pas-ref">(Lucas 23, 43)</span></p>
+        <p>Tercera palabra: «Mujer, ahí tienes a tu hijo». «Ahí tienes a tu madre». <span class="pas-ref">(Juan 19, 26 a 27)</span></p>
+        <p>Cuarta palabra: «Dios mío, Dios mío, ¿por qué me has abandonado?». <span class="pas-ref">(Mateo 27, 46)</span></p>
+        <p>Quinta palabra: «Tengo sed». <span class="pas-ref">(Juan 19, 28)</span></p>
+        <p>Sexta palabra: «Está cumplido». <span class="pas-ref">(Juan 19, 30)</span></p>
+        <p>Séptima palabra: «Padre, a tus manos encomiendo mi espíritu». <span class="pas-ref">(Lucas 23, 46)</span></p>
+        <cite>Palabras de Jesús en la cruz, según los Evangelios, Biblia CEE (vatican.va)</cite>
+      </div>
+      <div class="pas-words" data-lang="en" style="display:none">
+        <p>First word: “Father, forgive them, they know not what they do.” <span class="pas-ref">(Luke 23:34)</span></p>
+        <p>Second word: “Amen, I say to you, today you will be with me in Paradise.” <span class="pas-ref">(Luke 23:43)</span></p>
+        <p>Third word: “Woman, behold, your son.” “Behold, your mother.” <span class="pas-ref">(John 19:26-27)</span></p>
+        <p>Fourth word: “My God, my God, why have you forsaken me?” <span class="pas-ref">(Matthew 27:46)</span></p>
+        <p>Fifth word: “I thirst.” <span class="pas-ref">(John 19:28)</span></p>
+        <p>Sixth word: “It is finished.” <span class="pas-ref">(John 19:30)</span></p>
+        <p>Seventh word: “Father, into your hands I commend my spirit.” <span class="pas-ref">(Luke 23:46)</span></p>
+        <cite>Words of Jesus on the cross, according to the Gospels, New American Bible (USCCB)</cite>
+      </div>
+    </section>
+
+    <section class="pas-section" id="sepultura" aria-labelledby="sepulturaTitle">
+      <h2 id="sepulturaTitle"><span data-lang="es">🌅 Muerte y sepultura</span><span data-lang="en" style="display:none">🌅 Death and burial</span></h2>
+      <p data-lang="es">El Evangelio de Juan cuenta el final con una sobriedad que invita al silencio. Jesús, sabiendo que todo está cumplido, dice que tiene sed, gustó el vinagre y entrega el espíritu inclinando la cabeza. Un soldado le traspasa el costado con la lanza y al punto sale sangre y agua. Después, José de Arimatea y Nicodemo bajan el cuerpo, lo envuelven en lienzos con aromas y lo ponen en un sepulcro nuevo, en un huerto cercano. La Pasión termina en silencio y en espera, porque ese sepulcro no quedará así.</p>
+      <p data-lang="en" style="display:none">The Gospel of John tells the end with a sobriety that invites silence. Jesus, aware that everything is now finished, says that he thirsts, takes the wine and hands over the spirit bowing his head. A soldier thrusts a lance into his side, and immediately blood and water flow out. Afterward, Joseph of Arimathea and Nicodemus take down the body, bind it with burial cloths and spices, and lay it in a new tomb, in a garden nearby. The Passion ends in silence and in waiting, because that tomb will not stay that way.</p>
+      <div class="pas-passage" data-lang="es">28 Después de esto, sabiendo Jesús que ya todo estaba cumplido, para que se cumpliera la Escritura, dijo: «Tengo sed». 29 Había allí un jarro lleno de vinagre. Y, sujetando una esponja empapada en vinagre a una caña de hisopo, se la acercaron a la boca. 30 Jesús, cuando tomó el vinagre, dijo: «Está cumplido». E, inclinando la cabeza, entregó el espíritu. 31 Los judíos entonces, como era el día de la Preparación, para que no se quedaran los cuerpos en la cruz el sábado, porque aquel sábado era un día grande, pidieron a Pilato que les quebraran las piernas y que los quitaran. 32 Fueron los soldados, le quebraron las piernas al primero y luego al otro que habían crucificado con él; 33 pero al llegar a Jesús, viendo que ya había muerto, no le quebraron las piernas, 34 sino que uno de los soldados, con la lanza, le traspasó el costado, y al punto salió sangre y agua. 35 El que lo vio da testimonio, y su testimonio es verdadero, y él sabe que dice verdad, para que también vosotros creáis. 36 Esto ocurrió para que se cumpliera la Escritura: «No le quebrarán un hueso»; 37 y en otro lugar la Escritura dice: «Mirarán al que traspasaron». 38 Después de esto, José de Arimatea, que era discípulo de Jesús aunque oculto por miedo a los judíos, pidió a Pilato que le dejara llevarse el cuerpo de Jesús. Y Pilato lo autorizó. Él fue entonces y se llevó el cuerpo. 39 Llegó también Nicodemo, el que había ido a verlo de noche, y trajo unas cien libras de una mixtura de mirra y áloe. 40 Tomaron el cuerpo de Jesús y lo envolvieron en los lienzos con los aromas, según se acostumbra a enterrar entre los judíos. 41 Había un huerto en el sitio donde lo crucificaron, y en el huerto, un sepulcro nuevo donde nadie había sido enterrado todavía. 42 Y como para los judíos era el día de la Preparación, y el sepulcro estaba cerca, pusieron allí a Jesús.<cite>Evangelio según san Juan 19, 28 a 42, Biblia CEE (vatican.va)</cite></div>
+      <div class="pas-passage" data-lang="en" style="display:none">28 After this, aware that everything was now finished, in order that the scripture might be fulfilled, Jesus said, “I thirst.” 29 There was a vessel filled with common wine. So they put a sponge soaked in wine on a sprig of hyssop and put it up to his mouth. 30 When Jesus had taken the wine, he said, “It is finished.” And bowing his head, he handed over the spirit. 31 Now since it was preparation day, in order that the bodies might not remain on the cross on the sabbath, for the sabbath day of that week was a solemn one, the Jews asked Pilate that their legs be broken and they be taken down. 32 So the soldiers came and broke the legs of the first and then of the other one who was crucified with Jesus. 33 But when they came to Jesus and saw that he was already dead, they did not break his legs, 34 but one soldier thrust his lance into his side, and immediately blood and water flowed out. 35 An eyewitness has testified, and his testimony is true; he knows that he is speaking the truth, so that you also may [come to] believe. 36 For this happened so that the scripture passage might be fulfilled: “Not a bone of it will be broken.” 37 And again another passage says: “They will look upon him whom they have pierced.” 38 After this, Joseph of Arimathea, secretly a disciple of Jesus for fear of the Jews, asked Pilate if he could remove the body of Jesus. And Pilate permitted it. So he came and took his body. 39 Nicodemus, the one who had first come to him at night, also came bringing a mixture of myrrh and aloes weighing about one hundred pounds. 40 They took the body of Jesus and bound it with burial cloths along with the spices, according to the Jewish burial custom. 41 Now in the place where he had been crucified there was a garden, and in the garden a new tomb, in which no one had yet been buried. 42 So they laid Jesus there because of the Jewish preparation day; for the tomb was close by.<cite>Gospel according to John 19:28-42, New American Bible (USCCB)</cite></div>
+      <p data-lang="es">Mateo añade que, al morir Jesús, el velo del templo se rasgó en dos y el centurión que lo custodiaba confesó aterrorizado: verdaderamente este era Hijo de Dios. La primera confesión de fe al pie de la cruz nace de un pagano que supo mirar.</p>
+      <p data-lang="en" style="display:none">Matthew adds that, when Jesus died, the veil of the sanctuary was torn in two and the centurion who kept watch over him confessed in great fear: truly, this was the Son of God. The first confession of faith at the foot of the cross is born from a pagan who knew how to look.</p>
+    </section>
+
+    <section class="pas-section" id="hoy" aria-labelledby="hoyTitle">
+      <h2 id="hoyTitle"><span data-lang="es">🙏 Cómo contemplarla hoy</span><span data-lang="en" style="display:none">🙏 How to contemplate it today</span></h2>
+      <p data-lang="es">La contemplación de la Pasión es sencilla y está al alcance de todos. No pide grandes conocimientos, pide un poco de tiempo y un corazón atento. Estas son tres maneras que la Iglesia propone desde siempre.</p>
+      <p data-lang="en" style="display:none">Contemplating the Passion is simple and within everyone’s reach. It does not ask for great knowledge, it asks for a little time and an attentive heart. These are three ways the Church has always proposed.</p>
+      <ol class="pas-how" data-lang="es">
+        <li>Reza el Vía Crucis, sobre todo los viernes. Recorre las estaciones despacio, deteniéndote en la que más te hable ese día, y termina dando gracias.</li>
+        <li>Quédate unos minutos en silencio ante un crucifijo. Míralo sin prisa, deja que te mire, y dile con tus palabras lo que llevas en el corazón.</li>
+        <li>Lee un solo pasaje de esta página, muy despacio, e imagina la escena como si estuvieras allí. Quédate con una frase y llévala contigo durante el día.</li>
+      </ol>
+      <ol class="pas-how" data-lang="en" style="display:none">
+        <li>Pray the Way of the Cross, above all on Fridays. Walk the stations slowly, pausing at the one that speaks to you most that day, and end by giving thanks.</li>
+        <li>Spend a few minutes in silence before a crucifix. Look at it without hurry, let it look at you, and tell it in your own words what you carry in your heart.</li>
+        <li>Read just one passage from this page, very slowly, and imagine the scene as if you were there. Keep one sentence with you and carry it through the day.</li>
+      </ol>
+      <p class="pas-note" data-lang="es">Si un día la contemplación se te hace dura, acórtala y no la fuerces. La Pasión se contempla con esperanza o no se contempla bien: Cristo ya resucitó, y nosotros miramos la cruz desde la mañana de Pascua.</p>
+      <p class="pas-note" data-lang="en" style="display:none">If one day contemplation feels hard, shorten it and do not force it. The Passion is contemplated with hope or it is not contemplated well: Christ is already risen, and we look at the cross from the morning of Easter.</p>
+      <div class="pas-links">
+        <a href="/viacrucis/"><span data-lang="es">🛤️ Rezar el Vía Crucis guiado</span><span data-lang="en" style="display:none">🛤️ Pray the guided Way of the Cross</span></a>
+      </div>
+    </section>
+
+    <section class="pas-section" id="oracion" aria-labelledby="oracionTitle">
+      <h2 id="oracionTitle"><span data-lang="es">🕯️ Oración ante el crucifijo</span><span data-lang="en" style="display:none">🕯️ Prayer before the crucifix</span></h2>
+      <p data-lang="es">Oración propia de este sitio, para rezarla en silencio ante un crucifijo, al terminar de contemplar la Pasión.</p>
+      <p data-lang="en" style="display:none">An original prayer of this site, to pray in silence before a crucifix, after contemplating the Passion.</p>
+      <div class="pas-prayer" id="oracion-pasion-es" data-share-prayer="pasion" data-lang="es">Señor Jesús, te contemplo en la cruz y me quedo en silencio.
+Tú perdonaste desde el madero, enséñame a perdonar.
+Tú prometiste el paraíso a un ladrón arrepentido, acuérdate también de mí.
+Recibe mi vida en tus manos, como tú pusiste la tuya en las del Padre,
+y que tu amor, más fuerte que la muerte,
+me lleve un día a la mañana de tu Resurrección. Amén.</div>
+      <div class="pas-prayer" id="oracion-pasion-en" data-share-prayer="pasion" data-lang="en" style="display:none">Lord Jesus, I contemplate you on the cross and I remain in silence.
+You forgave from the wood of the cross, teach me to forgive.
+You promised paradise to a repentant thief, remember me as well.
+Receive my life into your hands, as you placed yours in the hands of the Father,
+and may your love, stronger than death,
+lead me one day to the morning of your Resurrection. Amen.</div>
+    </section>
+
+    <section class="pas-section" aria-labelledby="relatedTitle">
+      <h2 id="relatedTitle"><span data-lang="es">Lectura relacionada</span><span data-lang="en" style="display:none">Related reading</span></h2>
+      <p data-lang="es">La Pasión abre el corazón a la misericordia y al perdón. En este sitio puedes seguir rezando con el Vía Crucis estación a estación, acercarte a la misericordia de Dios y volver al Padre por la reconciliación.</p>
+      <p data-lang="en" style="display:none">The Passion opens the heart to mercy and forgiveness. On this site you can keep praying with the Way of the Cross station by station, draw near to the mercy of God and return to the Father through reconciliation.</p>
+      <div class="pas-links">
+        <a href="/viacrucis/"><span data-lang="es">🛤️ Vía Crucis guiado</span><span data-lang="en" style="display:none">🛤️ Guided Way of the Cross</span></a>
+        <a href="/misericordia/"><span data-lang="es">🫂 Misericordia</span><span data-lang="en" style="display:none">🫂 Mercy</span></a>
+        <a href="/reconciliacion/"><span data-lang="es">🗝️ Reconciliación</span><span data-lang="en" style="display:none">🗝️ Reconciliation</span></a>
+      </div>
+    </section>
+
+    <section class="pas-section" aria-labelledby="sourcesTitle">
+      <h2 id="sourcesTitle"><span data-lang="es">Fuentes</span><span data-lang="en" style="display:none">Sources</span></h2>
+      <ul class="pas-sources">
+        <li><span data-lang="es">Evangelio según san Mateo 26, 36 a 46 y 27, 46, Biblia CEE (vatican.va): texto completo en esta página</span><span data-lang="en" style="display:none">Gospel according to Matthew 26:36-46 and 27:46, New American Bible (USCCB): full text on this page</span></li>
+        <li><span data-lang="es">Evangelio según san Juan 18, 28 a 40 y 19, 26 a 42, Biblia CEE (vatican.va): texto completo en esta página</span><span data-lang="en" style="display:none">Gospel according to John 18:28-40 and 19:26-42, New American Bible (USCCB): full text on this page</span></li>
+        <li><span data-lang="es">Evangelio según san Lucas 23, 26 a 46, Biblia CEE (vatican.va): texto completo en esta página</span><span data-lang="en" style="display:none">Gospel according to Luke 23:26-46, New American Bible (USCCB): full text on this page</span></li>
+      </ul>
+      <p class="pas-source" data-lang="es">La oración ante el crucifijo de esta página es un texto propio para uso devocional.</p>
+      <p class="pas-source" data-lang="en" style="display:none">The prayer before the crucifix on this page is an original text for devotional use.</p>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <p data-lang="es">Un recurso devocional católico gratuito. Sin anuncios. Sin rastreo.</p>
+    <p data-lang="en" style="display:none">A free Catholic devotional resource. No ads. No tracking.</p>
+  </footer>
+
+  <script src="../assets/js/menu.js"></script>
+  <script src="../assets/js/native-share.js"></script>
+  <script src="../assets/js/prayer-share.js"></script>
+  <script>
+    (function () {
+      'use strict';
+      var LANG_KEY = 'tup_lang';
+      var TITLES = { es: 'La Pasión de Cristo: del Huerto a la Cruz | The Universal Prayer', en: 'The Passion of Christ: from the Garden to the Cross | The Universal Prayer' };
+      var currentLang = window.tupPrayerShare.initialLanguage(LANG_KEY);
+      var toggle = document.getElementById('langToggle');
+
+      function applyLang() {
+        document.querySelectorAll('[data-lang]').forEach(function (el) {
+          el.style.display = el.dataset.lang === currentLang ? '' : 'none';
+        });
+        document.documentElement.lang = currentLang;
+        document.title = TITLES[currentLang];
+        toggle.textContent = currentLang === 'es' ? 'EN' : 'ES';
+      }
+
+      toggle.addEventListener('click', function () {
+        currentLang = currentLang === 'es' ? 'en' : 'es';
+        localStorage.setItem(LANG_KEY, currentLang);
+        applyLang();
+        window.dispatchEvent(new CustomEvent('tup:langchange', { detail: currentLang }));
+      });
+
+      applyLang();
+      window.tupPrayerShare.init();
+
+      if ('serviceWorker' in navigator) {
+        window.addEventListener('load', function () {
+          navigator.serviceWorker.register('/sw.js').catch(function (error) {
+            console.error('No se pudo registrar el service worker:', error);
+          });
+        });
+      }
+    })();
+  </script>
+</body>
+</html>

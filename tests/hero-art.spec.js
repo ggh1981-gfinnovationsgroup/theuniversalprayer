@@ -5,7 +5,7 @@ const { test, expect } = require('@playwright/test');
 
 const ROOT = path.resolve(__dirname, '..');
 const PAGES = ['tentaciones', 'dopamina', 'insiste-y-liberate', 'vuelvo-al-padre', 'nomascastigo', 'emergencias', 'control-y-confianza',
-  'maria', 'magnificat', 'rosario', 'medalla-milagrosa', 'medalla-san-benito', 'novena-sagrado-corazon', 'viacrucis', 'salmos-diarios',
+  'maria', 'magnificat', 'pasion', 'rosario', 'medalla-milagrosa', 'medalla-san-benito', 'novena-sagrado-corazon', 'viacrucis', 'salmos-diarios',
   'diablo', 'renacer-en-cristo', 'oraciones', 'musica', 'meses', 'bella-virtud', 'talentos', 'quien-soy', 'ezequiel-16'];
 const SW = fs.readFileSync(path.join(ROOT, 'sw.js'), 'utf8');
 
