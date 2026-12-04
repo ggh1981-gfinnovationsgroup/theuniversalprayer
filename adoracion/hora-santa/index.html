@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Hora Santa (audio) | The Universal Prayer</title>
+  <meta name="description" content="Una hora santa de adoración al Santísimo Sacramento en audio, guiada por el canal Soldados en Oración. Escúchala y reza ante Jesús presente en la Eucaristía." />
+  <meta name="theme-color" content="#c9a84c" />
+  <link rel="manifest" href="/manifest.json" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-title" content="Hora Santa" />
+  <link rel="apple-touch-icon" href="/assets/images/icon.svg" />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90' fill='%23c9a84c'>✝</text></svg>" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Lato:wght@300;400;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/assets/css/styles.css" />
+  <style>
+    .hs-wrap { max-width: 860px; margin: 0 auto; padding: 1.5rem 1.1rem 3rem; }
+    .hs-hero { text-align: center; padding: 2.2rem 1rem 1.2rem; }
+    .hs-badge { display: inline-block; border: 1px solid rgba(201,168,76,0.4); color: var(--gold-light, #e8c97a); border-radius: 999px; padding: 0.3rem 0.9rem; font-size: 0.85rem; letter-spacing: 0.04em; }
+    .hs-title { font-family: 'Playfair Display', serif; font-size: 2.3rem; line-height: 1.15; margin: 1rem 0 0.6rem; }
+    .hs-sub { max-width: 640px; margin: 0 auto; line-height: 1.6; opacity: 0.92; }
+    .hs-player { position: relative; width: 100%; padding-top: 56.25%; border-radius: 14px; overflow: hidden; border: 1px solid rgba(201,168,76,0.35); background: #000; margin: 1.6rem 0 0.9rem; }
+    .hs-player iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+    .hs-credit { text-align: center; line-height: 1.6; font-size: 0.95rem; margin: 0.4rem auto 1.8rem; max-width: 640px; }
+    .hs-credit a { color: var(--gold-light, #e8c97a); }
+    .hs-block { border: 1px solid rgba(201,168,76,0.22); border-radius: 12px; background: rgba(201,168,76,0.05); padding: 1.1rem 1.2rem; margin-bottom: 1.2rem; }
+    .hs-block h2 { font-family: 'Playfair Display', serif; font-size: 1.35rem; margin: 0 0 0.7rem; }
+    .hs-block p, .hs-block li { line-height: 1.65; }
+    .hs-block ol { margin: 0; padding-left: 1.3rem; }
+    .hs-prayer { line-height: 1.75; white-space: pre-wrap; overflow-wrap: anywhere; }
+    .hs-links { display: flex; flex-wrap: wrap; gap: 0.6rem; justify-content: center; margin-top: 1.6rem; }
+    .hs-links a { border: 1px solid rgba(201,168,76,0.35); border-radius: 999px; padding: 0.5rem 1rem; text-decoration: none; color: inherit; font-size: 0.92rem; }
+  </style>
+  <script>
+    if ('serviceWorker' in navigator) {
+      window.addEventListener('load', () => navigator.serviceWorker.register('/sw.js').catch(error => {
+        console.error('No se pudo registrar el service worker:', error);
+      }));
+    }
+  </script>
+</head>
+<body class="hora-santa-page">
+
+  <!-- HEADER -->
+  <header class="site-header">
+    <div class="header-inner">
+      <a href="/adoracion/" class="site-logo back-link">
+        <span class="cross">✝</span>
+        <span class="logo-text">Adoración al Santísimo</span>
+      </a>
+      <div class="header-controls">
+        <button class="lang-toggle" id="langToggle" aria-label="Switch language">
+          <span id="langLabel">EN</span>
+        </button>
+        <button class="hamburger-btn" id="hamburgerBtn" aria-label="Menu" aria-expanded="false">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="hs-wrap">
+
+    <!-- HERO -->
+    <section class="hs-hero">
+      <span class="hs-badge" data-lang="es">✦ Adoración Eucarística</span>
+      <span class="hs-badge" data-lang="en" style="display:none">✦ Eucharistic Adoration</span>
+      <h1 class="hs-title" data-lang="es">Hora Santa (audio)</h1>
+      <h1 class="hs-title" data-lang="en" style="display:none">Holy Hour (audio)</h1>
+      <p class="hs-sub" data-lang="es">Una hora de adoración al Santísimo Sacramento para escuchar y rezar con calma, ante Jesús vivo y presente en la Hostia Santa. Dale reproducir, baja el ritmo y quédate con Él.</p>
+      <p class="hs-sub" data-lang="en" style="display:none">One hour of adoration of the Blessed Sacrament to listen to and pray with calmly, before Jesus alive and present in the Holy Host. Press play, slow down, and stay with Him.</p>
+    </section>
+
+    <!-- PLAYER -->
+    <section id="audio">
+      <div class="hs-player">
+        <iframe
+          id="hsIframe"
+          src="https://www.youtube.com/embed/aY1VUeMAU1M?rel=0&amp;modestbranding=1"
+          title="Adoración al Santísimo Sacramento, Soldados en Oración"
+          frameborder="0"
+          allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+          allowfullscreen
+        ></iframe>
+      </div>
+      <p class="hs-credit" data-lang="es">
+        📺 Audio de adoración de
+        <a href="https://www.youtube.com/@SOLDADOS_EN_ORACION" target="_blank" rel="noopener noreferrer">Soldados en Oración</a>,
+        «Adoración al Santísimo Sacramento: Un Encuentro Profundo con Jesús Vivo en la Hostia».
+        Todo el mérito y los derechos pertenecen a su canal y a su comunidad. Aquí solo reconocemos su crédito y lo compartimos para que más personas puedan rezar.
+        Dios los bendiga por compartir esta gracia con el mundo.
+        <a href="https://www.youtube.com/live/aY1VUeMAU1M" target="_blank" rel="noopener noreferrer">Verlo en YouTube</a>
+      </p>
+      <p class="hs-credit" data-lang="en" style="display:none">
+        📺 Adoration audio by
+        <a href="https://www.youtube.com/@SOLDADOS_EN_ORACION" target="_blank" rel="noopener noreferrer">Soldados en Oración</a>,
+        «Adoration of the Blessed Sacrament: A Deep Encounter with Jesus Alive in the Host».
+        All credit and rights belong to their channel and their community. Here we only acknowledge their work and share it so that more people can pray.
+        May God bless them for sharing this grace with the world.
+        <a href="https://www.youtube.com/live/aY1VUeMAU1M" target="_blank" rel="noopener noreferrer">Watch it on YouTube</a>
+      </p>
+    </section>
+
+    <!-- HOW TO PRAY -->
+    <section class="hs-block" id="como-rezar">
+      <h2 data-lang="es">Cómo rezar esta hora santa</h2>
+      <h2 data-lang="en" style="display:none">How to pray this holy hour</h2>
+      <ol data-lang="es">
+        <li>Busca un lugar tranquilo y, si puedes, una imagen de Jesús o una vela encendida.</li>
+        <li>Dale reproducir al audio y deja que la oración te guíe. No hay prisa.</li>
+        <li>Alterna escucha y silencio. Cuando algo te toque el corazón, quédate ahí un momento.</li>
+        <li>Preséntale a Jesús tus intenciones, una por una, y también a las personas que amas.</li>
+        <li>Termina dando gracias y con una comunión espiritual si hoy no pudiste recibirlo en la misa.</li>
+      </ol>
+      <ol data-lang="en" style="display:none">
+        <li>Find a quiet place and, if you can, an image of Jesus or a lit candle.</li>
+        <li>Press play on the audio and let the prayer guide you. There is no hurry.</li>
+        <li>Alternate listening and silence. When something touches your heart, stay there a moment.</li>
+        <li>Present your intentions to Jesus, one by one, and also the people you love.</li>
+        <li>Finish with thanksgiving and with a spiritual communion if you could not receive Him at Mass today.</li>
+      </ol>
+    </section>
+
+    <!-- CLOSING PRAYER -->
+    <section class="hs-block" id="oracion-cierre">
+      <h2 data-lang="es">Oración breve al terminar</h2>
+      <h2 data-lang="en" style="display:none">A short prayer to finish</h2>
+      <div class="hs-prayer" data-lang="es">Jesús Sacramentado, gracias por esta hora contigo.
+Te adoro en la Hostia Santa y creo que estás vivo y presente.
+Ayuda mi poca fe, sana lo que llevo herido y guarda a mi familia.
+Bendito y alabado seas, Jesús, en el Santísimo Sacramento del Altar. Amén.</div>
+      <div class="hs-prayer" data-lang="en" style="display:none">Jesus in the Blessed Sacrament, thank you for this hour with you.
+I adore you in the Holy Host and I believe that you are alive and present.
+Help my little faith, heal what is wounded in me, and keep my family safe.
+Blessed and praised are you, Jesus, in the Most Blessed Sacrament of the Altar. Amen.</div>
+    </section>
+
+    <!-- RELATED LINKS -->
+    <nav class="hs-links">
+      <a href="/adoracion/" data-lang="es">← Volver a Adoración</a>
+      <a href="/adoracion/" data-lang="en" style="display:none">← Back to Adoration</a>
+      <a href="/adoracion/33dias/" data-lang="es">33 Días de Adoración</a>
+      <a href="/adoracion/33dias/" data-lang="en" style="display:none">33 Days of Adoration</a>
+      <a href="/misericordia/" data-lang="es">Divina Misericordia</a>
+      <a href="/misericordia/" data-lang="en" style="display:none">Divine Mercy</a>
+    </nav>
+
+  </main>
+
+  <footer class="site-footer">
+    <p data-lang="es">Un recurso devocional católico gratuito. Sin anuncios. Sin rastreo.</p>
+    <p data-lang="en" style="display:none">A free Catholic devotional resource. No ads. No tracking.</p>
+  </footer>
+
+  <script src="/assets/js/menu.js"></script>
+  <script>
+    (function () {
+      var LANG_KEY = 'tup_lang';
+      var TITLES = {
+        es: 'Hora Santa (audio) | The Universal Prayer',
+        en: 'Holy Hour (audio) | The Universal Prayer'
+      };
+      var toggle = document.getElementById('langToggle');
+      var currentLang = localStorage.getItem(LANG_KEY) || 'es';
+
+      function applyLang() {
+        document.querySelectorAll('[data-lang]').forEach(function (el) {
+          el.style.display = el.dataset.lang === currentLang ? '' : 'none';
+        });
+        document.documentElement.lang = currentLang;
+        document.title = TITLES[currentLang];
+        toggle.textContent = currentLang === 'es' ? 'EN' : 'ES';
+      }
+
+      toggle.addEventListener('click', function () {
+        currentLang = currentLang === 'es' ? 'en' : 'es';
+        localStorage.setItem(LANG_KEY, currentLang);
+        applyLang();
+        window.dispatchEvent(new CustomEvent('tup:langchange', { detail: currentLang }));
+      });
+
+      applyLang();
+    })();
+  </script>
+</body>
+</html>
