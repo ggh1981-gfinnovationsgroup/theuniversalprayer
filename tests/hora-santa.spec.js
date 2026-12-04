@@ -32,6 +32,14 @@ test.describe('Hora Santa (audio) en Adoración', () => {
     await expect(card).toContainText('Hora Santa (audio)');
   });
 
+  test('usa el encabezado estándar del sitio', async ({ page }) => {
+    await page.goto('/adoracion/hora-santa/');
+    const header = page.locator('header.site-header');
+    await expect(header.locator('.logo-text')).toHaveText('The Universal Prayer');
+    await expect(header.locator('#langToggle')).toBeVisible();
+    await expect(header.locator('#hamburgerBtn')).toBeVisible();
+  });
+
   test('el cambio de idioma muestra la versión en inglés', async ({ page }) => {
     await page.goto('/adoracion/hora-santa/');
     await page.locator('#langToggle').click();
