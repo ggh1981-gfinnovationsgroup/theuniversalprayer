@@ -27,6 +27,12 @@
     share.src = base.slice(0, base.length - 'menu.js'.length) + 'share.js';
     share.async = true;
     (document.head || document.documentElement).appendChild(share);
+    // Same pattern for the text size control (font-size.js): every page
+    // that loads menu.js gets the header text size buttons.
+    var fontSize = document.createElement('script');
+    fontSize.src = base.slice(0, base.length - 'menu.js'.length) + 'font-size.js';
+    fontSize.async = true;
+    (document.head || document.documentElement).appendChild(fontSize);
   })();
 
   const CONTACT_EMAIL = 'gf.innovations.group.llc@gmail.com';

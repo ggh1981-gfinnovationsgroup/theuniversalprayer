@@ -3,7 +3,7 @@
    Offline support for precached and previously cached resources
    ===================================================== */
 
-const CACHE = 'tup-v353';
+const CACHE = 'tup-v354';
 const CRITICAL_CORE_URLS = new Set([
   '/assets/js/main.js',
   '/assets/js/menu.js',
@@ -11,6 +11,7 @@ const CRITICAL_CORE_URLS = new Set([
   '/assets/js/native-share.js',
   '/assets/js/prayer-share.js',
   '/assets/js/share.js',
+  '/assets/js/font-size.js',
   '/assets/js/private-access.js',
   '/assets/js/private-search-data.js',
   '/assets/js/private-search.js',
@@ -309,6 +310,7 @@ const PRECACHE_URLS = [
   '/assets/js/native-share.js',
   '/assets/js/prayer-share.js',
   '/assets/js/share.js',
+  '/assets/js/font-size.js',
   '/assets/js/private-access.js',
   '/assets/js/private-search-data.js',
   '/assets/js/private-search.js',
