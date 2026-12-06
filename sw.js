@@ -3,7 +3,7 @@
    Offline support for precached and previously cached resources
    ===================================================== */
 
-const CACHE = 'tup-v355';
+const CACHE = 'tup-v356';
 const CRITICAL_CORE_URLS = new Set([
   '/assets/js/main.js',
   '/assets/js/menu.js',
@@ -326,6 +326,8 @@ const PRECACHE_URLS = [
   '/magnificat/index.html',
   '/pasion/',
   '/pasion/index.html',
+  '/mil-avemarias/',
+  '/mil-avemarias/index.html',
   '/medalla-milagrosa/',
   '/medalla-milagrosa/index.html',
   '/medalla-san-benito/',
@@ -572,6 +574,7 @@ const PRECACHE_URLS = [
   '/assets/images/maria-hero.svg',
   '/assets/images/magnificat-hero.svg',
   '/assets/images/pasion-hero.svg',
+  '/assets/images/mil-avemarias-hero.svg',
   '/assets/images/medalla-milagrosa-hero.svg',
   '/assets/images/medalla-san-benito-hero.svg',
   '/assets/images/meses-hero.svg',
