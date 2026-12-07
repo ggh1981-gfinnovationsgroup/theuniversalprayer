@@ -96,6 +96,7 @@
     { id: 'ezequiel16', href: '/ezequiel-16/', labels: { es: 'Ezequiel 16: ¡Vive!', en: 'Ezekiel 16: Live!' }, icon: '🧣' },
     { id: 'medallabenito', href: '/medalla-san-benito/', labels: { es: 'Medalla de San Benito', en: 'Medal of Saint Benedict' }, icon: '🪙' },
     { id: 'proteccion', href: '/oraciones-proteccion/', labels: { es: 'Oraciones de Protección', en: 'Prayers of Protection' }, icon: '🛡️' },
+    { id: 'rosariosanjose', href: '/rosario-san-jose/', labels: { es: 'Rosario de San José', en: 'Rosary of Saint Joseph' }, icon: '📿' },
     { id: 'medallamilagrosa', href: '/medalla-milagrosa/', labels: { es: 'Medalla Milagrosa', en: 'Miraculous Medal' }, icon: '🌸' },
     { id: 'misericordia', href: '/misericordia/', labels: { es: 'Misericordia', en: 'Mercy' }, icon: '🫂' },
     { id: 'novenasagradocorazon', href: '/novena-sagrado-corazon/', labels: { es: 'Novena del Sagrado Corazón (Padre Pío)', en: 'Sacred Heart Novena (Padre Pio)' }, icon: '❤️' },
