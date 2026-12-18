@@ -492,8 +492,6 @@ const FEAST_DAYS = {
   '11-13': ['cabrini'],
   '11-17': ['santaisabel'],
   '11-19': ['divinaprovidencia'],
-  // Cristo Rey es fiesta movible: se celebra el último domingo del año litúrgico. La fecha 11-22 corresponde a 2026 y debe ajustarse cada año.
-  '11-22': ['cristorey'],
   '12-03': ['sanfranciscojavier'],
   '12-04': ['santabarbara'],
   '12-06': ['sannicolas'],
@@ -841,9 +839,25 @@ function getTodayMMDDKey(date = new Date()) {
   return `${String(date.getMonth() + 1).padStart(2, '0')}-${String(date.getDate()).padStart(2, '0')}`;
 }
 
+// Cristo Rey es fiesta movible: se celebra el último domingo del año
+// litúrgico, el domingo anterior al primer domingo de Adviento. Se calcula
+// para el año pedido con la misma fórmula del Adviento de la página de
+// meses, para que la fecha sea perpetua y no quede fija en un solo año.
+function getChristTheKingMMDDKey(year) {
+  const christmas = new Date(year, 11, 25);
+  const advent = new Date(year, 11, 25 - ((christmas.getDay() || 7) + 21));
+  const christTheKing = new Date(advent.getFullYear(), advent.getMonth(), advent.getDate() - 7);
+  return getTodayMMDDKey(christTheKing);
+}
+
 function getTodayIntercessorSelection() {
-  const feastIds = FEAST_DAYS[getTodayMMDDKey()];
-  if (feastIds && feastIds.length) {
+  const today = new Date();
+  const todayKey = getTodayMMDDKey(today);
+  const feastIds = [...(FEAST_DAYS[todayKey] || [])];
+  if (todayKey === getChristTheKingMMDDKey(today.getFullYear()) && !feastIds.includes('cristorey')) {
+    feastIds.push('cristorey');
+  }
+  if (feastIds.length) {
     const metas = feastIds.map(id => INTERCESSORS.find(i => i.id === id)).filter(Boolean);
     if (metas.length) {
       return { candidates: metas, isFeast: true };

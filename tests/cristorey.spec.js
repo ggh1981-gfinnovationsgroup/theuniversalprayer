@@ -75,7 +75,11 @@ test('cristorey: registro, palabras clave, calendario y grupo temático en main.
   expect(main).toContain('miguel pro');
   expect(main).toContain('ultimo domingo');
   expect(main).toContain('fiesta movible');
-  expect(main).toContain("'11-22': ['cristorey']");
+  expect(main).not.toContain("'11-22': ['cristorey']");
+  expect(main).toContain('function getChristTheKingMMDDKey(year)');
+  expect(main).toContain('new Date(year, 11, 25)');
+  expect(main).toContain('getChristTheKingMMDDKey(today.getFullYear())');
+  expect(main).toContain("feastIds.push('cristorey')");
   expect(main).toContain("'santotomasdeaquino', 'cristorey'");
 });
 
@@ -100,7 +104,7 @@ test('cristorey: imagen y precache en sw.js', async ({ page }) => {
   expect(svg).toContain('<svg');
   expect(svg).toContain('viewBox="0 0 400 560"');
   const sw = await getText(page, '/sw.js');
-  expect(sw).toContain("const CACHE = 'tup-v335';");
+  expect(sw).toContain("const CACHE = 'tup-v362';");
   expect(sw).toContain("'/data/cristorey.json'");
   expect(sw).toContain("'/assets/images/cristorey.svg'");
 });
