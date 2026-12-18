@@ -1,0 +1,95 @@
+const { test, expect } = require('@playwright/test');
+
+const PAGE = '/novena-navidad/';
+
+test.describe('Novena de Navidad: la página completa', () => {
+  test.beforeEach(async ({ page }) => {
+    await page.addInitScript(() => localStorage.setItem('tup_lang', 'es'));
+  });
+
+  test('el encabezado es el estándar del sitio', async ({ page }) => {
+    await page.goto(PAGE);
+    await expect(page.locator('.site-header .logo-text')).toHaveText('The Universal Prayer');
+    await expect(page.locator('#langToggle')).toBeVisible();
+    await expect(page.locator('#hamburgerBtn')).toBeVisible();
+  });
+
+  test('el héroe se ve y no desborda a 320px', async ({ page }) => {
+    await page.setViewportSize({ width: 320, height: 700 });
+    await page.goto(PAGE);
+    await expect(page.locator('h1[data-lang="es"]')).toContainText('Novena de Navidad');
+    const hero = page.locator('img.tup-hero-art[src="/assets/images/novena-navidad-hero.svg"]');
+    await expect(hero).toBeVisible();
+    await expect.poll(() => hero.evaluate((el) => el.complete && el.naturalWidth)).toBeGreaterThan(0);
+    const overflow = await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth);
+    expect(overflow).toBeLessThanOrEqual(0);
+  });
+
+  test('la introducción nombra a los Heraldos, al P. Juan Navarro y la intención especial', async ({ page }) => {
+    await page.goto(PAGE);
+    await expect(page.locator('body')).toContainText('Novena de Navidad de los Heraldos del Evangelio');
+    await expect(page.locator('body')).toContainText('P. Juan Navarro');
+    await expect(page.locator('body')).toContainText('del 16 al 24 de diciembre');
+    await expect(page.locator('body')).toContainText('intención especial');
+    await expect(page.locator('body')).toContainText('a los pies del Niño Jesús');
+  });
+
+  test('Lucas 2, 1 a 7 va completo en español y en inglés', async ({ page }) => {
+    await page.goto(PAGE);
+    await expect(page.locator('#lc2-es')).toContainText('Sucedió en aquellos días que salió un decreto del emperador Augusto');
+    await expect(page.locator('#lc2-es')).toContainText('Este primer empadronamiento se hizo siendo Cirino gobernador de Siria');
+    await expect(page.locator('#lc2-es')).toContainText('lo recostó en un pesebre, porque no había sitio para ellos en la posada');
+    await expect(page.locator('body')).toContainText('Evangelio según san Lucas 2, 1-7, Biblia CEE (vatican.va)');
+    await expect(page.locator('#lc2-en')).toContainText('In those days a decree went out from Caesar Augustus');
+    await expect(page.locator('#lc2-en')).toContainText('when Quirinius was governor of Syria');
+    await expect(page.locator('#lc2-en')).toContainText('because there was no room for them in the inn');
+    await expect(page.locator('body')).toContainText('Gospel according to Luke 2:1-7, New American Bible (bible.usccb.org)');
+  });
+
+  test('hay nueve tarjetas de día con su fecha', async ({ page }) => {
+    await page.goto(PAGE);
+    await expect(page.locator('.nav-day-card')).toHaveCount(9);
+    const fechas = ['16 de diciembre', '17 de diciembre', '18 de diciembre', '19 de diciembre', '20 de diciembre', '21 de diciembre', '22 de diciembre', '23 de diciembre', '24 de diciembre'];
+    for (let i = 0; i < fechas.length; i++) {
+      await expect(page.locator(`.nav-day-card[data-day="${i + 1}"] .nav-day-date[data-lang="es"]`)).toHaveText(fechas[i]);
+    }
+  });
+
+  test('los días 1 y 2 llevan su título y su enlace de video', async ({ page }) => {
+    await page.goto(PAGE);
+    const dia1 = page.locator('.nav-day-card[data-day="1"]');
+    await expect(dia1).toContainText('El Niño Jesús llama a la puerta de quien está solo');
+    await expect(dia1.locator('a.nav-btn[data-lang="es"]')).toHaveAttribute('href', 'https://www.youtube.com/watch?v=ffqJE7fJqxk');
+    const dia2 = page.locator('.nav-day-card[data-day="2"]');
+    await expect(dia2).toContainText('La Sagrada Familia también conoció las dificultades');
+    await expect(dia2.locator('a.nav-btn[data-lang="es"]')).toHaveAttribute('href', 'https://www.youtube.com/watch?v=cshbGy335FM');
+  });
+
+  test('los días 3 al 9 anuncian su estreno a medianoche y no llevan enlace inventado', async ({ page }) => {
+    await page.goto(PAGE);
+    for (let d = 3; d <= 9; d++) {
+      const card = page.locator(`.nav-day-card[data-day="${d}"]`);
+      await expect(card.locator('.nav-soon[data-lang="es"]')).toContainText('se estrena a medianoche');
+      await expect(card.locator('a.nav-btn')).toHaveCount(0);
+    }
+  });
+
+  test('el menú enlaza la página y el pie se ve', async ({ page }) => {
+    await page.goto(PAGE);
+    await page.locator('#hamburgerBtn').click();
+    await expect(page.locator('#sideNav a[href="/novena-navidad/"]')).toBeVisible();
+    await expect(page.locator('#sideNav a[href="/novena-navidad/"]')).toContainText('Novena de Navidad');
+    await expect(page.locator('.site-footer')).toContainText('Sin anuncios');
+  });
+
+  test('el botón de idioma cambia todo a inglés', async ({ page }) => {
+    await page.goto(PAGE);
+    await page.locator('#langToggle').click();
+    await expect(page.locator('h1[data-lang="en"]')).toContainText('Christmas Novena');
+    await expect(page.locator('#lc2-en')).toBeVisible();
+    await expect(page.locator('.nav-day-card[data-day="2"]')).toContainText('The Holy Family also knew hardship');
+    await expect(page.locator('.nav-day-card[data-day="9"] .nav-soon[data-lang="en"]')).toContainText('premieres at midnight');
+    const lang = await page.evaluate(() => localStorage.getItem('tup_lang'));
+    expect(lang).toBe('en');
+  });
+});
