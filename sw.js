@@ -3,7 +3,7 @@
    Offline support for precached and previously cached resources
    ===================================================== */
 
-const CACHE = 'tup-v365';
+const CACHE = 'tup-v366';
 const CRITICAL_CORE_URLS = new Set([
   '/assets/js/main.js',
   '/assets/js/menu.js',
@@ -745,6 +745,22 @@ self.addEventListener('fetch', event => {
   const isCore = /\.(html|js|css)$/.test(url.pathname) || url.pathname === '/' || url.pathname.endsWith('/');
   const isJson = /\.json$/.test(url.pathname);
   const isStatic = /\.(svg|png|ico|webp|woff2?)$/.test(url.pathname);
+
+  if (event.request.mode === 'navigate') {
+    // Pages are network first so a publish shows on the first open, not the
+    // second. The cached copy is only the offline fallback.
+    event.respondWith(
+      caches.open(CACHE).then(cache =>
+        fetch(event.request, { cache: 'no-store' }).then(response => {
+          if (response && response.status === 200) {
+            cache.put(event.request, response.clone());
+          }
+          return response;
+        }).catch(() => cache.match(event.request, { ignoreSearch: true }))
+      )
+    );
+    return;
+  }
 
   if (isCriticalCore) {
     // Bypass the HTTP cache for critical UI assets so deploys reflect immediately.
