@@ -55,7 +55,7 @@ test.describe('Novena de Navidad: la página completa', () => {
     }
   });
 
-  test('los días 1, 2, 3, 4, 5 y 6 llevan su título y su enlace de video', async ({ page }) => {
+  test('los días 1, 2, 3, 4, 5, 6 y 7 llevan su título y su enlace de video', async ({ page }) => {
     await page.goto(PAGE);
     const dia1 = page.locator('.nav-day-card[data-day="1"]');
     await expect(dia1).toContainText('El Niño Jesús llama a la puerta de quien está solo');
@@ -75,11 +75,14 @@ test.describe('Novena de Navidad: la página completa', () => {
     const dia6 = page.locator('.nav-day-card[data-day="6"]');
     await expect(dia6).toContainText('En brazos del Padre, como un niño');
     await expect(dia6.locator('a.nav-btn[data-lang="es"]')).toHaveAttribute('href', 'https://www.youtube.com/watch?v=8m4jxQJYeRI');
+    const dia7 = page.locator('.nav-day-card[data-day="7"]');
+    await expect(dia7).toContainText('Un nuevo Nazaret en su hogar');
+    await expect(dia7.locator('a.nav-btn[data-lang="es"]')).toHaveAttribute('href', 'https://www.youtube.com/watch?v=9ufdaz5V2fk');
   });
 
-  test('los días 7 al 9 anuncian su estreno a medianoche y no llevan enlace inventado', async ({ page }) => {
+  test('los días 8 y 9 anuncian su estreno a medianoche y no llevan enlace inventado', async ({ page }) => {
     await page.goto(PAGE);
-    for (let d = 7; d <= 9; d++) {
+    for (let d = 8; d <= 9; d++) {
       const card = page.locator(`.nav-day-card[data-day="${d}"]`);
       await expect(card.locator('.nav-soon[data-lang="es"]')).toContainText('se estrena a medianoche');
       await expect(card.locator('a.nav-btn')).toHaveCount(0);
@@ -104,6 +107,7 @@ test.describe('Novena de Navidad: la página completa', () => {
     await expect(page.locator('.nav-day-card[data-day="4"]')).toContainText("God's mercy is infinitely greater");
     await expect(page.locator('.nav-day-card[data-day="5"]')).toContainText('For God it is never too late');
     await expect(page.locator('.nav-day-card[data-day="6"]')).toContainText('In the arms of the Father, like a child');
+    await expect(page.locator('.nav-day-card[data-day="7"]')).toContainText('A new Nazareth in your home');
     await expect(page.locator('.nav-day-card[data-day="9"] .nav-soon[data-lang="en"]')).toContainText('premieres at midnight');
     const lang = await page.evaluate(() => localStorage.getItem('tup_lang'));
     expect(lang).toBe('en');
