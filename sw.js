@@ -3,7 +3,7 @@
    Offline support for precached and previously cached resources
    ===================================================== */
 
-const CACHE = 'tup-v370';
+const CACHE = 'tup-v372';
 const CRITICAL_CORE_URLS = new Set([
   '/assets/js/main.js',
   '/assets/js/menu.js',
@@ -28,8 +28,31 @@ const OFFLINE_ADORATION_DAYS = new Set(
 );
 
 // All files to pre-cache on install
-const PRECACHE_URLS = [
+// Essential pre-cache: the small set the install waits for, so an update
+// lands fast and the app opens at once, with or without a connection.
+const PRECACHE_ESSENTIAL_URLS = [
   '/',
+  '/assets/js/adoracion-share.js',
+  '/assets/js/native-share.js',
+  '/assets/js/prayer-share.js',
+  '/assets/js/share.js',
+  '/assets/js/font-size.js',
+  '/assets/js/private-access.js',
+  '/assets/js/private-search-data.js',
+  '/assets/js/private-search.js',
+  '/index.html',
+  '/404.html',
+  '/manifest.json',
+  '/assets/css/styles.css',
+  '/assets/js/main.js',
+  '/assets/js/menu.js',
+  '/assets/images/icon.svg',
+];
+
+// Secondary pre-cache: everything else the app keeps for offline use.
+// It is filled in the background after activation and never blocks the
+// install or the first page open.
+const PRECACHE_SECONDARY_URLS = [
   '/juego/',
   '/juego/game.css',
   '/juego/renderer3d.js',
@@ -306,14 +329,6 @@ const PRECACHE_URLS = [
   '/adoracion/33dias-enemigos/svgs/dia-32.svg',
   '/adoracion/33dias-enemigos/svgs/dia-33.svg',
   ...OFFLINE_ADORATION_DAYS,
-  '/assets/js/adoracion-share.js',
-  '/assets/js/native-share.js',
-  '/assets/js/prayer-share.js',
-  '/assets/js/share.js',
-  '/assets/js/font-size.js',
-  '/assets/js/private-access.js',
-  '/assets/js/private-search-data.js',
-  '/assets/js/private-search.js',
   '/difuntos/',
   '/difuntos/index.html',
   '/historias/',
@@ -363,7 +378,6 @@ const PRECACHE_URLS = [
   '/data/saneduardo.json',
   '/data/sanfranciscodesales.json',
   '/data/sangustavo.json',
-  '/index.html',
   '/intercesor/',
   '/intercesor/index.html',
   '/misericordia/',
@@ -447,13 +461,7 @@ const PRECACHE_URLS = [
   '/musica/index.html',
   '/reconciliacion/',
   '/reconciliacion/index.html',
-  '/404.html',
-  '/manifest.json',
-  '/assets/css/styles.css',
   '/assets/css/games-promo.css',
-  '/assets/js/main.js',
-  '/assets/js/menu.js',
-  '/assets/images/icon.svg',
   '/assets/images/misericordia-hero.svg',
   '/assets/images/reconciliacion-hero.svg',
   '/assets/images/enemigos-misericordia.svg',
@@ -466,7 +474,6 @@ const PRECACHE_URLS = [
   '/assets/images/private-search/katherine.svg',
   '/assets/images/private-search/clarissa.svg',
   '/assets/images/private-search/ian.svg',
-  // Intercessor images
   '/assets/images/misericordia.svg',
   '/assets/images/inmaculadocorazon.svg',
   '/assets/images/sagradocorazon.svg',
@@ -605,7 +612,6 @@ const PRECACHE_URLS = [
   '/desierto/33dias/svgs/oracion.svg',
   '/desierto/33dias/svgs/vida.svg',
   '/desierto/33dias/svgs/fruto.svg',
-  // Intercessor data (JSON)
   '/data/misericordia.json',
   '/data/inmaculadocorazon.json',
   '/data/sagradocorazon.json',
@@ -710,18 +716,42 @@ const PRECACHE_URLS = [
   '/data/cabrini.json',
 ];
 
-// ── INSTALL: pre-cache everything ─────────────────
+// ── INSTALL: pre-cache only the essentials ─────────
+// The install waits only for the small essential list, so an update lands
+// fast and the app opens at once. Everything else arrives later, in the
+// background (see ACTIVATE).
 self.addEventListener('install', event => {
   event.waitUntil(
     caches.open(CACHE)
-      .then(cache => cache.addAll(PRECACHE_URLS.map(url => {
+      .then(cache => cache.addAll(PRECACHE_ESSENTIAL_URLS.map(url => {
         const isDocument = url === '/' || url.endsWith('/') || url.endsWith('.html');
-        const shouldRefresh = CRITICAL_CORE_URLS.has(url) || OFFLINE_ADORATION_DAYS.has(url) || isDocument;
+        const shouldRefresh = CRITICAL_CORE_URLS.has(url) || isDocument;
         return shouldRefresh ? new Request(url, { cache: 'reload' }) : url;
       })))
       .then(() => self.skipWaiting())
   );
 });
+
+// ── BACKGROUND FILL: cache the secondary list after activation ──
+// Runs in small batches and skips whatever is already cached, so it never
+// blocks the install, the activation or the first page open, and a fill
+// interrupted by the browser closing simply resumes on the next visit.
+let secondaryFillStarted = false;
+function fillSecondaryCache() {
+  if (secondaryFillStarted) return;
+  secondaryFillStarted = true;
+  caches.open(CACHE).then(cache => {
+    const BATCH = 6;
+    let chain = Promise.resolve();
+    for (let i = 0; i < PRECACHE_SECONDARY_URLS.length; i += BATCH) {
+      const batch = PRECACHE_SECONDARY_URLS.slice(i, i + BATCH);
+      chain = chain.then(() => Promise.all(batch.map(url =>
+        cache.match(url).then(existing => existing || cache.add(url).catch(() => null))
+      )));
+    }
+    return chain;
+  }).catch(() => { secondaryFillStarted = false; });
+}
 
 // ── ACTIVATE: remove old caches ───────────────────
 self.addEventListener('activate', event => {
@@ -732,11 +762,42 @@ self.addEventListener('activate', event => {
       )
     ).then(() => self.clients.claim())
   );
+  // Background fill of the secondary list: deliberately NOT part of the
+  // waitUntil above, so activation and the first open never wait for it.
+  fillSecondaryCache();
 });
 
-// ── FETCH: stale-while-revalidate for core assets and JSON ─
-// Serve from cache instantly; always refresh cache in background.
-// Max staleness = 1 page load. Images/fonts stay cache-first.
+// ── FETCH: short network race for pages and core assets ─
+// A fresh answer that arrives within the timeout is served and cached, so
+// a publish still shows on the first open when the connection is good. If
+// the network is slower than the timeout, or fails, the cached copy is
+// served instead of making the visitor wait, and the network request
+// keeps running in the background to update the cache for the next open.
+// With no cached copy, the network answer is awaited however long it
+// takes. Images and fonts stay cache-first; the rest is stale-while-
+// revalidate or network-first as before.
+const NETWORK_RACE_TIMEOUT_MS = 2500;
+
+function networkFirstWithTimeout(request) {
+  return caches.open(CACHE).then(cache => {
+    const networkFetch = fetch(request, { cache: 'no-store' }).then(response => {
+      if (response && response.status === 200) {
+        cache.put(request, response.clone());
+      }
+      return response;
+    });
+    // The cached copy may answer first; keep a later background network
+    // failure from surfacing as an unhandled rejection.
+    networkFetch.catch(() => {});
+    const timeout = new Promise((resolve, reject) => {
+      setTimeout(() => reject(new Error('network slower than the race timeout')), NETWORK_RACE_TIMEOUT_MS);
+    });
+    return Promise.race([networkFetch, timeout]).catch(() =>
+      cache.match(request, { ignoreSearch: true }).then(cached => cached || networkFetch)
+    );
+  });
+}
+
 self.addEventListener('fetch', event => {
   if (event.request.method !== 'GET') return;
 
@@ -747,33 +808,18 @@ self.addEventListener('fetch', event => {
   const isStatic = /\.(svg|png|ico|webp|woff2?)$/.test(url.pathname);
 
   if (event.request.mode === 'navigate') {
-    // Pages are network first so a publish shows on the first open, not the
-    // second. The cached copy is only the offline fallback.
-    event.respondWith(
-      caches.open(CACHE).then(cache =>
-        fetch(event.request, { cache: 'no-store' }).then(response => {
-          if (response && response.status === 200) {
-            cache.put(event.request, response.clone());
-          }
-          return response;
-        }).catch(() => cache.match(event.request, { ignoreSearch: true }))
-      )
-    );
+    // Pages race the network against a short timeout: fresh on the first
+    // open with a good connection, instant from the cached copy with a
+    // slow one, and the cached copy is the offline fallback.
+    event.respondWith(networkFirstWithTimeout(event.request));
     return;
   }
 
   if (isCriticalCore) {
-    // Bypass the HTTP cache for critical UI assets so deploys reflect immediately.
-    event.respondWith(
-      caches.open(CACHE).then(cache =>
-        fetch(event.request, { cache: 'no-store' }).then(response => {
-          if (response && response.status === 200) {
-            cache.put(event.request, response.clone());
-          }
-          return response;
-        }).catch(() => cache.match(event.request))
-      )
-    );
+    // The same short race for the critical UI assets. Deploys still
+    // reflect quickly (the cache version forces renewal on every
+    // publish) without blocking the page on a slow network.
+    event.respondWith(networkFirstWithTimeout(event.request));
     return;
   }
 
