@@ -2,6 +2,8 @@
 // (la página pinta primero y los scripts ejecutan tras el parseo, en orden),
 // las imágenes bajo el primer pantallazo llevan loading lazy y el héroe no,
 // y las páginas con dependencias de parseo delicadas quedan sin tocar.
+// Las 15 páginas que pasaron a cargar un paquete (bundle) ya no viven en
+// este plan: las cubre tests/empaquetado.spec.js.
 const { test, expect } = require('@playwright/test');
 const fs = require('fs');
 const path = require('path');
@@ -19,11 +21,6 @@ function scriptTags(html) {
 
 // Páginas modificadas: archivo -> scripts que deben llevar defer.
 const DEFER_PLAN = {
-  'index.html': ['menu.js', 'main.js', 'private-access.js', 'private-search-data.js', 'private-search.js'],
-  'historias/index.html': ['menu.js', 'main.js'],
-  'intercesor/index.html': ['menu.js', 'main.js'],
-  'ninos/index.html': ['tts-wake-lock.js', 'ninos.js', 'menu.js'],
-  'adoracion/33dias/index.html': ['native-share.js', 'adoracion-share.js', 'menu.js'],
   'adoracion/hora-santa/index.html': ['menu.js'],
   'adoracion/index.html': ['native-share.js', 'menu.js', 'tts-wake-lock.js'],
   'emergencias/index.html': ['menu.js', 'tts-wake-lock.js', 'native-share.js'],
@@ -41,11 +38,10 @@ for (const d of ['cuaresma-san-miguel', 'diablo', 'difuntos', 'diospadre', 'dopa
   'reconciliacion', 'renacer-en-cristo', 'rosario', 'sabiduria', 'salud', 'salmo-51']) {
   DEFER_PLAN[`${d}/index.html`] = ['menu.js'];
 }
-for (const d of ['bella-virtud', 'control-y-confianza', 'desierto', 'medalla-milagrosa',
-  'medalla-san-benito', 'oraciones-proteccion', 'rosario-san-jose', 'salmos-diarios',
-  'tentaciones', 'viacrucis']) {
-  DEFER_PLAN[`${d}/index.html`] = ['menu.js', 'tts-wake-lock.js'];
-}
+// Las páginas de menu + tts-wake-lock (bella-virtud, control-y-confianza,
+// desierto, medalla-milagrosa, medalla-san-benito, oraciones-proteccion,
+// rosario-san-jose, salmos-diarios, tentaciones y viacrucis) cargan ahora
+// bundle-menu-tts.js: ver tests/empaquetado.spec.js.
 
 // Scripts que deben quedar clásicos: el inline de la página usa su global
 // en tiempo de parseo (initialLanguage / attach de jornadas).
@@ -73,9 +69,9 @@ const UNTOUCHED = [
   'juegos/sagrado-corazon/index.html', 'juegos/san-judas/index.html',
 ];
 
-test('los scripts objetivo llevan defer en las 51 páginas modificadas', () => {
+test('los scripts objetivo llevan defer en las 36 páginas no empaquetadas', () => {
   const files = Object.keys(DEFER_PLAN);
-  expect(files.length).toBe(51);
+  expect(files.length).toBe(36);
   for (const [file, wanted] of Object.entries(DEFER_PLAN)) {
     const tags = scriptTags(read(file));
     for (const base of wanted) {
@@ -180,21 +176,6 @@ for (const ruta of ['/', '/maria/', '/emergencias/', '/adoracion/', '/misericord
     expect(errors, `errores JS en ${ruta}: ${errors.join(' | ')}`).toEqual([]);
   });
 }
-
-test('en la portada el orden de los scripts diferidos se conserva', async ({ page }) => {
-  const errors = [];
-  page.on('pageerror', e => errors.push(String(e)));
-  await page.goto('/');
-  const state = await page.evaluate(() => ({
-    menu: typeof window.initSiteMenu,
-    access: typeof window.tupPrivateAccess,
-    entries: Array.isArray(window.tupPrivateSearchEntries),
-  }));
-  expect(state.menu).toBe('function');
-  expect(state.access).toBe('object');
-  expect(state.entries).toBe(true);
-  expect(errors).toEqual([]);
-});
 
 test('sin desborde horizontal a 320 px en las páginas tocadas', async ({ page }) => {
   await page.setViewportSize({ width: 320, height: 640 });

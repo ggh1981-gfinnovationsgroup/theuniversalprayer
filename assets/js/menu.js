@@ -22,6 +22,10 @@
     }
     if (!src) return;
     var base = src.split('?')[0];
+    // Inside the generated bundles (assets/js/bundle-*.js, built by
+    // tools/build-bundles.js) share.js and font-size.js already travel in
+    // the same file, right after menu.js, so there is nothing to load.
+    if (/\/bundle-[a-z0-9-]+\.js$/.test(base)) return;
     if (base.slice(-'menu.js'.length) !== 'menu.js') return;
     var share = document.createElement('script');
     share.src = base.slice(0, base.length - 'menu.js'.length) + 'share.js';

@@ -3,8 +3,13 @@
    Offline support for precached and previously cached resources
    ===================================================== */
 
-const CACHE = 'tup-v374';
+const CACHE = 'tup-v375';
 const CRITICAL_CORE_URLS = new Set([
+  '/assets/js/bundle-home.js',
+  '/assets/js/bundle-main.js',
+  '/assets/js/bundle-ninos.js',
+  '/assets/js/bundle-menu-tts.js',
+  '/assets/js/bundle-adoracion33.js',
   '/assets/js/main.js',
   '/assets/js/menu.js',
   '/assets/js/adoracion-share.js',
@@ -32,6 +37,11 @@ const OFFLINE_ADORATION_DAYS = new Set(
 // lands fast and the app opens at once, with or without a connection.
 const PRECACHE_ESSENTIAL_URLS = [
   '/',
+  '/assets/js/bundle-home.js',
+  '/assets/js/bundle-main.js',
+  '/assets/js/bundle-ninos.js',
+  '/assets/js/bundle-menu-tts.js',
+  '/assets/js/bundle-adoracion33.js',
   '/assets/js/adoracion-share.js',
   '/assets/js/native-share.js',
   '/assets/js/prayer-share.js',

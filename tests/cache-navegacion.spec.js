@@ -17,13 +17,15 @@ function listEntries(name) {
   };
 }
 
-test('la versión de caché sube un solo paso a tup-v374', () => {
-  expect(worker).toContain("const CACHE = 'tup-v374';");
+test('la versión de caché sube un solo paso a tup-v375', () => {
+  expect(worker).toContain("const CACHE = 'tup-v375';");
 });
 
 test('la precarga esencial es corta y cubre lo mínimo para abrir la app', () => {
   const essential = listEntries('PRECACHE_ESSENTIAL_URLS');
-  expect(essential.urls.length).toBeLessThanOrEqual(20);
+  // 21 entradas: las 16 de antes más los 5 paquetes. Los scripts sueltos
+  // se quedan porque las páginas no empaquetadas los siguen cargando.
+  expect(essential.urls.length).toBeLessThanOrEqual(25);
   for (const url of [
     '/',
     '/index.html',
@@ -34,6 +36,11 @@ test('la precarga esencial es corta y cubre lo mínimo para abrir la app', () =>
     '/assets/js/main.js',
     '/assets/js/menu.js',
     '/assets/js/private-search-data.js',
+    '/assets/js/bundle-home.js',
+    '/assets/js/bundle-main.js',
+    '/assets/js/bundle-ninos.js',
+    '/assets/js/bundle-menu-tts.js',
+    '/assets/js/bundle-adoracion33.js',
   ]) {
     expect(essential.urls, url).toContain(url);
   }
