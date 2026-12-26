@@ -17,8 +17,8 @@ function listEntries(name) {
   };
 }
 
-test('la versión de caché sube un solo paso a tup-v373', () => {
-  expect(worker).toContain("const CACHE = 'tup-v373';");
+test('la versión de caché sube un solo paso a tup-v374', () => {
+  expect(worker).toContain("const CACHE = 'tup-v374';");
 });
 
 test('la precarga esencial es corta y cubre lo mínimo para abrir la app', () => {
