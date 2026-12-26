@@ -3,7 +3,7 @@
    Offline support for precached and previously cached resources
    ===================================================== */
 
-const CACHE = 'tup-v372';
+const CACHE = 'tup-v373';
 const CRITICAL_CORE_URLS = new Set([
   '/assets/js/main.js',
   '/assets/js/menu.js',
@@ -733,23 +733,45 @@ self.addEventListener('install', event => {
 });
 
 // ── BACKGROUND FILL: cache the secondary list after activation ──
-// Runs in small batches and skips whatever is already cached, so it never
-// blocks the install, the activation or the first page open, and a fill
-// interrupted by the browser closing simply resumes on the next visit.
+// The fill is deliberately polite with the visitor's connection, so it
+// never competes with the pages being opened: it waits a while after
+// activation before starting, advances in small batches with a pause
+// between batches, and skips itself entirely on slow or data-saving
+// connections. It never blocks the install, the activation or the first
+// page open. If a batch fails on the network, the fill stops instead of
+// insisting and retries on a future activation; whatever is already
+// cached stays available offline in the meantime.
+const SECONDARY_FILL_INITIAL_DELAY_MS = 30000;
+const SECONDARY_FILL_BATCH_SIZE = 3;
+const SECONDARY_FILL_BATCH_PAUSE_MS = 5000;
+
+function connectionAllowsBackgroundFill() {
+  const connection = (typeof navigator !== 'undefined' && navigator.connection) || null;
+  if (!connection) return true;
+  if (connection.saveData) return false;
+  const slowTypes = ['slow-2g', '2g', '3g'];
+  return !slowTypes.includes(connection.effectiveType);
+}
+
 let secondaryFillStarted = false;
 function fillSecondaryCache() {
   if (secondaryFillStarted) return;
+  if (!connectionAllowsBackgroundFill()) return;
   secondaryFillStarted = true;
-  caches.open(CACHE).then(cache => {
-    const BATCH = 6;
-    let chain = Promise.resolve();
-    for (let i = 0; i < PRECACHE_SECONDARY_URLS.length; i += BATCH) {
-      const batch = PRECACHE_SECONDARY_URLS.slice(i, i + BATCH);
-      chain = chain.then(() => Promise.all(batch.map(url =>
-        cache.match(url).then(existing => existing || cache.add(url).catch(() => null))
-      )));
+  const wait = ms => new Promise(resolve => setTimeout(resolve, ms));
+  caches.open(CACHE).then(async cache => {
+    await wait(SECONDARY_FILL_INITIAL_DELAY_MS);
+    const urls = PRECACHE_SECONDARY_URLS;
+    for (let i = 0; i < urls.length; i += SECONDARY_FILL_BATCH_SIZE) {
+      const batch = urls.slice(i, i + SECONDARY_FILL_BATCH_SIZE);
+      await Promise.all(batch.map(async url => {
+        const existing = await cache.match(url);
+        if (!existing) await cache.add(url);
+      }));
+      if (i + SECONDARY_FILL_BATCH_SIZE < urls.length) {
+        await wait(SECONDARY_FILL_BATCH_PAUSE_MS);
+      }
     }
-    return chain;
   }).catch(() => { secondaryFillStarted = false; });
 }
 

@@ -17,8 +17,8 @@ function listEntries(name) {
   };
 }
 
-test('la versión de caché sube un solo paso a tup-v372', () => {
-  expect(worker).toContain("const CACHE = 'tup-v372';");
+test('la versión de caché sube un solo paso a tup-v373', () => {
+  expect(worker).toContain("const CACHE = 'tup-v373';");
 });
 
 test('la precarga esencial es corta y cubre lo mínimo para abrir la app', () => {
@@ -86,6 +86,21 @@ test('la navegación y los archivos centrales usan la carrera con espera máxima
   expect(worker.slice(coreAt, swrAt)).toContain('networkFirstWithTimeout(event.request)');
 });
 
+test('el llenado secundario es educado con la conexión: espera, tandas con pausa y salto en red lenta', () => {
+  expect(worker).toContain('const SECONDARY_FILL_INITIAL_DELAY_MS = 30000;');
+  expect(worker).toContain('const SECONDARY_FILL_BATCH_SIZE = 3;');
+  expect(worker).toContain('const SECONDARY_FILL_BATCH_PAUSE_MS = 5000;');
+  const fillAt = worker.indexOf('function fillSecondaryCache()');
+  const activateAt = worker.indexOf("addEventListener('activate'");
+  const fillBlock = worker.slice(fillAt, activateAt);
+  expect(fillBlock).toContain('connectionAllowsBackgroundFill()');
+  expect(fillBlock).toContain('await wait(SECONDARY_FILL_INITIAL_DELAY_MS)');
+  expect(fillBlock).toContain('await wait(SECONDARY_FILL_BATCH_PAUSE_MS)');
+  expect(worker).toContain('connection.saveData');
+  expect(worker).toContain("['slow-2g', '2g', '3g']");
+  expect(worker).toContain('connection.effectiveType');
+});
+
 // ── Behaviour: run the real fetch handler with a simulated network ──
 
 function makeResponse(body) {
@@ -96,7 +111,7 @@ function makeResponse(body) {
   };
 }
 
-function loadWorker({ fetchImpl, primed }) {
+function loadWorker({ fetchImpl, primed, navigator, setTimeoutImpl }) {
   const store = new Map();
   for (const [url, body] of Object.entries(primed || {})) {
     store.set(url, makeResponse(body));
@@ -126,7 +141,8 @@ function loadWorker({ fetchImpl, primed }) {
       constructor(url, opts) { this.url = url; Object.assign(this, opts); }
     },
     URL,
-    setTimeout,
+    navigator: navigator || {},
+    setTimeout: setTimeoutImpl || setTimeout,
     clearTimeout,
     console,
   };
@@ -212,4 +228,98 @@ test('un archivo central también se sirve de la copia cuando la red es lenta', 
   const response = await navigate(handlers, asset, 'no-cors');
   expect(response.body).toBe('menu anterior');
   expect(Date.now() - started).toBeLessThan(3200);
+});
+
+// ── Behaviour: the polite background fill of the secondary list ──
+
+function recordingTimers() {
+  const requested = [];
+  const impl = (fn, ms, ...args) => {
+    requested.push(ms);
+    return setTimeout(fn, 0, ...args);
+  };
+  impl.requested = requested;
+  return impl;
+}
+
+function activate(handlers) {
+  const event = { waited: null, waitUntil(promise) { this.waited = promise; } };
+  handlers.activate(event);
+  return event.waited;
+}
+
+async function waitFor(condition, timeoutMs) {
+  const started = Date.now();
+  while (!condition()) {
+    if (Date.now() - started > timeoutMs) return false;
+    await delay(25);
+  }
+  return true;
+}
+
+test('el llenado espera al arrancar, avanza en tandas con pausa y conserva toda la lista', async () => {
+  test.setTimeout(60_000);
+  const timers = recordingTimers();
+  let fetchCalls = 0;
+  const { handlers, store } = loadWorker({
+    primed: {},
+    navigator: { connection: { effectiveType: '4g', saveData: false } },
+    setTimeoutImpl: timers,
+    fetchImpl: async url => { fetchCalls += 1; return makeResponse(`contenido ${url}`); },
+  });
+  activate(handlers);
+  const secondary = listEntries('PRECACHE_SECONDARY_URLS');
+  const expected = new Set(secondary.urls).size;
+  const done = await waitFor(() => store.size >= expected, 30_000);
+  expect(done).toBe(true);
+  expect(fetchCalls).toBeGreaterThanOrEqual(expected);
+  expect(timers.requested[0]).toBe(30000);
+  const pauses = timers.requested.filter(ms => ms === 5000).length;
+  expect(pauses).toBeGreaterThan(100);
+});
+
+test('el llenado se salta por completo en una conexión lenta', async () => {
+  let fetchCalls = 0;
+  const { handlers, store } = loadWorker({
+    primed: {},
+    navigator: { connection: { effectiveType: '3g', saveData: false } },
+    setTimeoutImpl: recordingTimers(),
+    fetchImpl: async url => { fetchCalls += 1; return makeResponse(`contenido ${url}`); },
+  });
+  activate(handlers);
+  await delay(300);
+  expect(fetchCalls).toBe(0);
+  expect(store.size).toBe(0);
+});
+
+test('el llenado se salta por completo con el ahorro de datos activo', async () => {
+  let fetchCalls = 0;
+  const { handlers, store } = loadWorker({
+    primed: {},
+    navigator: { connection: { effectiveType: '4g', saveData: true } },
+    setTimeoutImpl: recordingTimers(),
+    fetchImpl: async url => { fetchCalls += 1; return makeResponse(`contenido ${url}`); },
+  });
+  activate(handlers);
+  await delay(300);
+  expect(fetchCalls).toBe(0);
+  expect(store.size).toBe(0);
+});
+
+test('si una tanda falla por red, el llenado se detiene sin insistir', async () => {
+  let fetchCalls = 0;
+  const { handlers, store } = loadWorker({
+    primed: {},
+    navigator: { connection: { effectiveType: '4g', saveData: false } },
+    setTimeoutImpl: recordingTimers(),
+    fetchImpl: async url => {
+      fetchCalls += 1;
+      if (fetchCalls === 2) throw new Error('red caída');
+      return makeResponse(`contenido ${url}`);
+    },
+  });
+  activate(handlers);
+  await delay(400);
+  expect(fetchCalls).toBe(3);
+  expect(store.size).toBeLessThanOrEqual(3);
 });
